@@ -498,10 +498,7 @@ struct BrandMediaTabView: View {
 
 struct VibeSoundboardTabView: View {
     @Bindable var vm: StudioViewModel
-    @State private var showVoicePadSheet = false
-    @State private var customPadName = ""
-    @State private var customPadPhrase = ""
-    @State private var customVoiceStyle: ComedyVoiceStyle = .deepUncle
+    var onOpenSoundboardTab: (() -> Void)? = nil
 
     private let twoColumns = [
         GridItem(.flexible(), spacing: 10),
@@ -695,87 +692,63 @@ struct VibeSoundboardTabView: View {
                     }
                 }
 
-                // Soundboard SFX Pads (Big, Tactile, Vibrant Broadcast Pads!)
+                // Favorite Soundboard SFX (Shows ONLY Starred Favorites; browse Nakhom & All in SFX tab)
                 StudioCard {
+                    let favoritePads = vm.activeStudio.soundboard.filter(\.isFavorite)
                     HStack(spacing: 6) {
-                        StudioSectionHeader(title: "Soundboard SFX", customIcon: .soundboard, tint: StudioTheme.coral)
+                        StudioSectionHeader(title: "Favorite SFX ★", customIcon: .soundboard, tint: StudioTheme.amber)
                         Spacer()
                         Button {
-                            showVoicePadSheet = true
+                            vm.stopAllSoundEffects()
                         } label: {
-                            HStack(spacing: 5) {
-                                StudioIconView(icon: .sfxVoicePad, size: 16)
-                                Text("สร้างเสียงพูด")
-                                    .font(.system(size: 12, weight: .bold))
-                            }
-                            .padding(.horizontal, 10)
-                            .frame(height: 30)
-                            .background(StudioTheme.coral.opacity(0.24))
-                            .clipShape(Capsule())
-                            .overlay(Capsule().stroke(StudioTheme.coral.opacity(0.6), lineWidth: 1))
-                        }
-                        .buttonStyle(.plain)
-                        .help("พิมพ์คำฮาๆ สร้างปุ่มเสียงพูดสไตล์ตลกได้เอง!")
-
-                        Button {
-                            let panel = NSOpenPanel()
-                            panel.allowedContentTypes = [.audio]
-                            if panel.runModal() == .OK, let url = panel.url {
-                                vm.importCustomSoundEffect(url: url)
-                            }
-                        } label: {
-                            Label("Import", systemImage: "plus")
-                                .font(.system(size: 12, weight: .semibold))
-                                .padding(.horizontal, 10)
-                                .frame(height: 30)
+                            Image(systemName: "stop.fill")
+                                .font(.system(size: 11, weight: .bold))
+                                .frame(width: 28, height: 28)
                                 .background(Color.white.opacity(0.10))
-                                .clipShape(Capsule())
+                                .clipShape(Circle())
                         }
                         .buttonStyle(.plain)
-                        .help("นำเข้าไฟล์เสียง MP3 / WAV / M4A ของคุณเอง")
-                    }
+                        .help("Stop All Sound Effects")
 
-                    LazyVGrid(columns: twoColumns, spacing: 10) {
-                        ForEach(vm.activeStudio.soundboard) { item in
-                            let padColor = StudioTheme.color(fromHex: item.colorHex)
+                        if let openSFX = onOpenSoundboardTab {
                             Button {
-                                vm.triggerSoundEffect(item)
+                                openSFX()
                             } label: {
-                                HStack(spacing: 10) {
-                                    StudioIconView(icon: soundboardIcon(for: item), size: 32)
-                                    VStack(alignment: .leading, spacing: 2) {
-                                        Text(item.name)
-                                            .font(.system(size: 14, weight: .bold))
-                                            .foregroundStyle(.white)
-                                            .lineLimit(1)
-                                        if let key = item.shortcutKey {
-                                            Text("⌘⌥\(key)")
-                                                .font(.system(size: 11, weight: .semibold))
-                                                .foregroundStyle(.white.opacity(0.70))
-                                        } else if item.builtInSynth == nil {
-                                            Text("Custom")
-                                                .font(.system(size: 10, weight: .semibold))
-                                                .foregroundStyle(.white.opacity(0.65))
-                                        }
-                                    }
-                                    Spacer(minLength: 0)
-                                }
-                                .padding(.horizontal, 12)
-                                .frame(maxWidth: .infinity, minHeight: 68)
-                                .background(padColor.opacity(0.22))
-                                .clipShape(RoundedRectangle(cornerRadius: 13, style: .continuous))
-                                .overlay(
-                                    RoundedRectangle(cornerRadius: 13, style: .continuous)
-                                        .stroke(padColor.opacity(0.55), lineWidth: 1.4)
-                                )
+                                Text("Nakhom & All →")
+                                    .font(.system(size: 12, weight: .bold))
+                                    .padding(.horizontal, 10)
+                                    .frame(height: 28)
+                                    .background(StudioTheme.coral.opacity(0.24))
+                                    .clipShape(Capsule())
+                                    .overlay(Capsule().stroke(StudioTheme.coral.opacity(0.6), lineWidth: 1))
                             }
                             .buttonStyle(.plain)
-                            .contextMenu {
-                                if item.builtInSynth == nil {
-                                    Button("Delete Custom Pad", role: .destructive) {
-                                        vm.removeSoundEffect(id: item.id)
-                                    }
+                        }
+                    }
+
+                    if favoritePads.isEmpty {
+                        VStack(alignment: .leading, spacing: 10) {
+                            Text("No favorite sound effects yet. Tap the ★ star on any Studio or Nakhom effect in the **SFX** tab to pin it here.")
+                                .font(StudioTheme.subtitleFont)
+                                .foregroundStyle(.secondary)
+                            if let openSFX = onOpenSoundboardTab {
+                                Button("Open SFX & Nakhom Tab") {
+                                    openSFX()
                                 }
+                                .buttonStyle(StudioPrimaryButtonStyle(fill: StudioTheme.coral, minHeight: 36, fullWidth: true))
+                            }
+                        }
+                        .padding(.vertical, 6)
+                    } else {
+                        LazyVGrid(columns: twoColumns, spacing: 10) {
+                            ForEach(favoritePads) { item in
+                                SoundEffectPadTile(
+                                    item: item,
+                                    icon: SoundEffectIconMapper.icon(for: item),
+                                    onPlay: { vm.triggerSoundEffect(item) },
+                                    onToggleFavorite: { vm.toggleFavoriteSoundEffect(id: item.id) },
+                                    onDelete: item.builtInSynth == nil ? { vm.removeSoundEffect(id: item.id) } : nil
+                                )
                             }
                         }
                     }
@@ -827,62 +800,6 @@ struct VibeSoundboardTabView: View {
                 }
             }
             .padding(16)
-        }
-        .sheet(isPresented: $showVoicePadSheet) {
-            VStack(alignment: .leading, spacing: 16) {
-                HStack(spacing: 10) {
-                    StudioIconView(icon: .sfxVoicePad, size: 28)
-                    Text("สร้างปุ่มเสียงพูดฮาๆ (Custom Voice Pad)")
-                        .font(.title3.bold())
-                }
-
-                Text("พิมพ์คำพูดหรือมุกภาษาไทย/อังกฤษที่อยากให้กดเล่นบน Soundboard ได้เลย (หรือกด Import เพื่อใช้ไฟล์เสียง MP3/WAV ของคุณเอง)")
-                    .font(StudioTheme.subtitleFont)
-                    .foregroundStyle(.secondary)
-
-                TextField("ชื่อปุ่ม (เช่น โอ๊ยยย!, เอาอีกแล้ว!)", text: $customPadName)
-                    .textFieldStyle(.roundedBorder)
-                    .font(StudioTheme.bodyFont)
-
-                TextField("ข้อความที่จะให้พูด (ไทย / English)…", text: $customPadPhrase)
-                    .textFieldStyle(.roundedBorder)
-                    .font(StudioTheme.bodyFont)
-
-                VStack(alignment: .leading, spacing: 6) {
-                    Text("สไตล์เสียงตลก")
-                        .font(StudioTheme.bodyMediumFont)
-                        .foregroundStyle(.secondary)
-                    Picker("สไตล์เสียง", selection: $customVoiceStyle) {
-                        ForEach(ComedyVoiceStyle.allCases) { style in
-                            Text(style.displayName).tag(style)
-                        }
-                    }
-                    .labelsHidden()
-                    .pickerStyle(.segmented)
-                }
-
-                HStack {
-                    Button("ยกเลิก") {
-                        showVoicePadSheet = false
-                    }
-                    .buttonStyle(StudioSecondaryButtonStyle(minHeight: 38))
-                    Spacer()
-                    Button("สร้าง & ทดลองฟัง") {
-                        vm.createCustomVoicePad(
-                            name: customPadName,
-                            phrase: customPadPhrase,
-                            style: customVoiceStyle
-                        )
-                        customPadName = ""
-                        customPadPhrase = ""
-                        showVoicePadSheet = false
-                    }
-                    .disabled(customPadPhrase.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-                    .buttonStyle(StudioPrimaryButtonStyle(fill: StudioTheme.coral, minHeight: 38))
-                }
-            }
-            .padding(22)
-            .frame(width: 460)
         }
     }
 
@@ -945,24 +862,400 @@ struct VibeSoundboardTabView: View {
         case .spotlightFlash: return .reactStrobe
         }
     }
+}
 
-    private func soundboardIcon(for item: SoundEffectItem) -> StudioCustomIcon {
-        switch item.builtInSynth {
-        case .applause: return .sfxApplause
-        case .taDa: return .sfxTaDa
-        case .rimshot: return .sfxRimshot
-        case .sadTrombone: return .sfxSadFail
-        case .ding: return .sfxDing
-        case .popChime: return .sfxPopChime
-        case .airhorn: return .sfxAirhorn
-        case .drumroll: return .sfxDrumroll
-        case .whoosh: return .sfxWhoosh
-        case .suspenseHit: return .sfxSuspense
-        case .comedyBoing: return .sfxBoing
-        case .censorBleep: return .sfxBleep
-        case .laughTrack: return .sfxLaugh
-        case .recordScratch: return .sfxScratch
-        case nil: return .sfxVoicePad
+// MARK: - 3B. Dedicated Sound Effect Tab (Nakhom Pack, Favorites & Studio SFX)
+
+enum SoundEffectIconMapper {
+    static func icon(for item: SoundEffectItem) -> StudioCustomIcon {
+        if let synth = item.builtInSynth {
+            switch synth {
+            case .applause: return .sfxApplause
+            case .taDa: return .sfxTaDa
+            case .rimshot: return .sfxRimshot
+            case .sadTrombone: return .sfxSadFail
+            case .ding: return .sfxDing
+            case .popChime: return .sfxPopChime
+            case .airhorn: return .sfxAirhorn
+            case .drumroll: return .sfxDrumroll
+            case .whoosh: return .sfxWhoosh
+            case .suspenseHit: return .sfxSuspense
+            case .comedyBoing: return .sfxBoing
+            case .censorBleep: return .sfxBleep
+            case .laughTrack: return .sfxLaugh
+            case .recordScratch: return .sfxScratch
+            }
+        }
+        return item.category == .nakhom ? .sfxLaugh : .sfxVoicePad
+    }
+}
+
+private struct SoundEffectPadTile: View {
+    let item: SoundEffectItem
+    let icon: StudioCustomIcon
+    let onPlay: () -> Void
+    let onToggleFavorite: () -> Void
+    var onRename: (() -> Void)? = nil
+    var onDelete: (() -> Void)? = nil
+
+    var body: some View {
+        let padColor = StudioTheme.color(fromHex: item.colorHex)
+        ZStack(alignment: .topTrailing) {
+            Button(action: onPlay) {
+                HStack(spacing: 9) {
+                    StudioIconView(icon: icon, size: 30)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(item.name)
+                            .font(.system(size: 13.5, weight: .bold))
+                            .foregroundStyle(.white)
+                            .lineLimit(1)
+                            .padding(.trailing, 18)
+
+                        if let dur = item.durationSeconds {
+                            Text(String(format: "%.1fs", dur))
+                                .font(.system(size: 10.5, weight: .semibold).monospacedDigit())
+                                .foregroundStyle(.white.opacity(0.68))
+                        } else if let key = item.shortcutKey {
+                            Text("⌘⌥\(key)")
+                                .font(.system(size: 10.5, weight: .semibold))
+                                .foregroundStyle(.white.opacity(0.68))
+                        } else if item.category == .custom {
+                            Text("Custom")
+                                .font(.system(size: 10, weight: .semibold))
+                                .foregroundStyle(.white.opacity(0.65))
+                        }
+                    }
+                    Spacer(minLength: 0)
+                }
+                .padding(.horizontal, 10)
+                .frame(maxWidth: .infinity, minHeight: 62)
+                .background(padColor.opacity(0.22))
+                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 12, style: .continuous)
+                        .stroke(item.isFavorite ? StudioTheme.amber.opacity(0.85) : padColor.opacity(0.55), lineWidth: item.isFavorite ? 1.6 : 1.2)
+                )
+            }
+            .buttonStyle(.plain)
+
+            Button(action: onToggleFavorite) {
+                Image(systemName: item.isFavorite ? "star.fill" : "star")
+                    .font(.system(size: 12, weight: .bold))
+                    .foregroundStyle(item.isFavorite ? StudioTheme.amber : Color.white.opacity(0.45))
+                    .frame(width: 24, height: 24)
+            }
+            .buttonStyle(.plain)
+            .padding(4)
+            .help(item.isFavorite ? "Remove from Favorites" : "Add to Favorites ★")
+        }
+        .contextMenu {
+            Button(item.isFavorite ? "Remove from Favorites" : "Add to Favorites ★") {
+                onToggleFavorite()
+            }
+            if let onRename {
+                Button("Rename Pad…") {
+                    onRename()
+                }
+            }
+            if let onDelete {
+                Divider()
+                Button("Delete Pad", role: .destructive) {
+                    onDelete()
+                }
+            }
+        }
+    }
+}
+
+private enum SoundboardSubTab: String, CaseIterable, Identifiable {
+    case nakhom = "Nakhom"
+    case favorites = "★ Favs"
+    case studio = "Studio"
+
+    var id: String { rawValue }
+}
+
+struct SoundboardTabView: View {
+    @Bindable var vm: StudioViewModel
+    @State private var selectedSubTab: SoundboardSubTab = .nakhom
+    @State private var searchText = ""
+    @State private var showVoicePadSheet = false
+    @State private var customPadName = ""
+    @State private var customPadPhrase = ""
+    @State private var customVoiceStyle: ComedyVoiceStyle = .deepUncle
+    @State private var renamingItem: SoundEffectItem? = nil
+    @State private var renameDraft = ""
+
+    private let twoColumns = [
+        GridItem(.flexible(), spacing: 10),
+        GridItem(.flexible(), spacing: 10)
+    ]
+
+    private var nakhomCount: Int {
+        vm.activeStudio.soundboard.filter { $0.category == .nakhom }.count
+    }
+
+    private var favoriteCount: Int {
+        vm.activeStudio.soundboard.filter(\.isFavorite).count
+    }
+
+    private var filteredPads: [SoundEffectItem] {
+        let base: [SoundEffectItem]
+        switch selectedSubTab {
+        case .nakhom:
+            base = vm.activeStudio.soundboard.filter { $0.category == .nakhom }
+        case .favorites:
+            base = vm.activeStudio.soundboard.filter(\.isFavorite)
+        case .studio:
+            base = vm.activeStudio.soundboard.filter { $0.category == .studio || $0.category == .custom }
+        }
+        let q = searchText.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        guard !q.isEmpty else { return base }
+        return base.filter { $0.name.lowercased().contains(q) }
+    }
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                // Header & Soundboard Controls
+                StudioCard {
+                    HStack(spacing: 8) {
+                        StudioSectionHeader(title: "Soundboard & Nakhom SFX", customIcon: .soundboard, tint: StudioTheme.coral)
+                        Spacer()
+                        Button {
+                            vm.stopAllSoundEffects()
+                        } label: {
+                            HStack(spacing: 4) {
+                                Image(systemName: "stop.fill")
+                                    .font(.system(size: 11, weight: .bold))
+                                Text("Stop")
+                                    .font(.system(size: 12, weight: .bold))
+                            }
+                            .padding(.horizontal, 10)
+                            .frame(height: 30)
+                            .background(StudioTheme.liveRed.opacity(0.24))
+                            .clipShape(Capsule())
+                            .overlay(Capsule().stroke(StudioTheme.liveRed.opacity(0.6), lineWidth: 1))
+                        }
+                        .buttonStyle(.plain)
+                        .help("Stop all currently playing sound effects")
+                    }
+
+                    // Sub-Tab Switcher: Nakhom / Favorites / Studio
+                    Picker("Category", selection: $selectedSubTab) {
+                        Text("Nakhom (\(nakhomCount))").tag(SoundboardSubTab.nakhom)
+                        Text("★ Favs (\(favoriteCount))").tag(SoundboardSubTab.favorites)
+                        Text("Studio & Custom").tag(SoundboardSubTab.studio)
+                    }
+                    .labelsHidden()
+                    .pickerStyle(.segmented)
+
+                    // Search Bar
+                    HStack(spacing: 8) {
+                        Image(systemName: "magnifyingglass")
+                            .foregroundStyle(.secondary)
+                        TextField("ค้นหาเสียง / Search SFX…", text: $searchText)
+                            .textFieldStyle(.plain)
+                            .font(StudioTheme.bodyFont)
+                        if !searchText.isEmpty {
+                            Button {
+                                searchText = ""
+                            } label: {
+                                Image(systemName: "xmark.circle.fill")
+                                    .foregroundStyle(.secondary)
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 8)
+                    .background(Color.white.opacity(0.06))
+                    .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+
+                    // Action Buttons (Create Voice Pad / Import Audio / Import .zip Pack)
+                    HStack(spacing: 6) {
+                        Button {
+                            showVoicePadSheet = true
+                        } label: {
+                            HStack(spacing: 5) {
+                                StudioIconView(icon: .sfxVoicePad, size: 15)
+                                Text("สร้างเสียงพูด")
+                                    .font(.system(size: 11.5, weight: .bold))
+                            }
+                            .frame(maxWidth: .infinity)
+                            .frame(height: 32)
+                            .background(StudioTheme.coral.opacity(0.24))
+                            .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
+                            .overlay(RoundedRectangle(cornerRadius: 9, style: .continuous).stroke(StudioTheme.coral.opacity(0.55), lineWidth: 1))
+                        }
+                        .buttonStyle(.plain)
+
+                        Button {
+                            let panel = NSOpenPanel()
+                            panel.allowedContentTypes = [.audio]
+                            if panel.runModal() == .OK, let url = panel.url {
+                                vm.importCustomSoundEffect(url: url)
+                            }
+                        } label: {
+                            Label("Audio", systemImage: "plus")
+                                .font(.system(size: 11.5, weight: .semibold))
+                                .frame(maxWidth: .infinity)
+                                .frame(height: 32)
+                                .background(Color.white.opacity(0.09))
+                                .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
+                        }
+                        .buttonStyle(.plain)
+
+                        Button {
+                            let panel = NSOpenPanel()
+                            panel.allowedContentTypes = [.zip]
+                            if panel.runModal() == .OK, let url = panel.url {
+                                vm.importNakhomPackZip(url: url)
+                            }
+                        } label: {
+                            Label(".zip Pack", systemImage: "archivebox.fill")
+                                .font(.system(size: 11.5, weight: .semibold))
+                                .frame(maxWidth: .infinity)
+                                .frame(height: 32)
+                                .background(Color.white.opacity(0.09))
+                                .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
+                        }
+                        .buttonStyle(.plain)
+                    }
+
+                    // Master SFX Volume & Auto-Duck
+                    VStack(spacing: 8) {
+                        HStack(spacing: 10) {
+                            Text("SFX Volume")
+                                .font(StudioTheme.bodyMediumFont)
+                            Slider(value: $vm.soundboardVolume, in: 0...1.5)
+                                .onChange(of: vm.soundboardVolume) { _, _ in vm.updateAudioSettings() }
+                        }
+                        Toggle("Auto-Duck Mic When Soundboard Fires", isOn: $vm.autoDuckingEnabled)
+                            .toggleStyle(.switch)
+                            .font(StudioTheme.subtitleFont)
+                            .onChange(of: vm.autoDuckingEnabled) { _, _ in vm.updateAudioSettings() }
+                    }
+                }
+
+                // Sound Pads Grid
+                StudioCard {
+                    HStack {
+                        Text(selectedSubTab == .nakhom
+                             ? "Nakhom Sound Pack (กด ★ เพื่อปักหมุดไปแท็บ Vibe)"
+                             : (selectedSubTab == .favorites ? "Starred Favorites ★" : "Studio & Custom Sound Effects"))
+                            .font(StudioTheme.subtitleFont)
+                            .foregroundStyle(.secondary)
+                        Spacer()
+                        Text("\(filteredPads.count)")
+                            .font(.system(size: 12, weight: .bold).monospacedDigit())
+                            .foregroundStyle(.secondary)
+                    }
+
+                    if filteredPads.isEmpty {
+                        VStack(alignment: .leading, spacing: 10) {
+                            if selectedSubTab == .nakhom {
+                                Text("No Nakhom clips installed yet. Click **.zip Pack** above to import `nakhom_sfx_mp3.zip`.")
+                                    .font(StudioTheme.bodyFont)
+                                    .foregroundStyle(.secondary)
+                            } else {
+                                Text("No sound effects match this filter.")
+                                    .font(StudioTheme.bodyFont)
+                                    .foregroundStyle(.secondary)
+                            }
+                        }
+                        .padding(.vertical, 8)
+                    } else {
+                        LazyVGrid(columns: twoColumns, spacing: 10) {
+                            ForEach(filteredPads) { item in
+                                SoundEffectPadTile(
+                                    item: item,
+                                    icon: SoundEffectIconMapper.icon(for: item),
+                                    onPlay: { vm.triggerSoundEffect(item) },
+                                    onToggleFavorite: { vm.toggleFavoriteSoundEffect(id: item.id) },
+                                    onRename: {
+                                        renamingItem = item
+                                        renameDraft = item.name
+                                    },
+                                    onDelete: item.builtInSynth == nil ? { vm.removeSoundEffect(id: item.id) } : nil
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+            .padding(16)
+        }
+        .sheet(isPresented: $showVoicePadSheet) {
+            VStack(alignment: .leading, spacing: 16) {
+                HStack(spacing: 10) {
+                    StudioIconView(icon: .sfxVoicePad, size: 28)
+                    Text("สร้างปุ่มเสียงพูดฮาๆ (Custom Voice Pad)")
+                        .font(.title3.bold())
+                }
+
+                Text("พิมพ์คำพูดหรือมุกภาษาไทย/อังกฤษที่อยากให้กดเล่นบน Soundboard ได้เลย")
+                    .font(StudioTheme.subtitleFont)
+                    .foregroundStyle(.secondary)
+
+                TextField("ชื่อปุ่ม (เช่น โอ๊ยยย!, เอาอีกแล้ว!)", text: $customPadName)
+                    .textFieldStyle(.roundedBorder)
+                    .font(StudioTheme.bodyFont)
+
+                TextField("ข้อความที่จะให้พูด (ไทย / English)…", text: $customPadPhrase)
+                    .textFieldStyle(.roundedBorder)
+                    .font(StudioTheme.bodyFont)
+
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("สไตล์เสียงตลก")
+                        .font(StudioTheme.bodyMediumFont)
+                        .foregroundStyle(.secondary)
+                    Picker("สไตล์เสียง", selection: $customVoiceStyle) {
+                        ForEach(ComedyVoiceStyle.allCases) { style in
+                            Text(style.displayName).tag(style)
+                        }
+                    }
+                    .labelsHidden()
+                    .pickerStyle(.segmented)
+                }
+
+                HStack {
+                    Button("ยกเลิก") {
+                        showVoicePadSheet = false
+                    }
+                    .buttonStyle(StudioSecondaryButtonStyle(minHeight: 38))
+                    Spacer()
+                    Button("สร้าง & ทดลองฟัง") {
+                        vm.createCustomVoicePad(
+                            name: customPadName,
+                            phrase: customPadPhrase,
+                            style: customVoiceStyle
+                        )
+                        customPadName = ""
+                        customPadPhrase = ""
+                        showVoicePadSheet = false
+                    }
+                    .disabled(customPadPhrase.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                    .buttonStyle(StudioPrimaryButtonStyle(fill: StudioTheme.coral, minHeight: 38))
+                }
+            }
+            .padding(22)
+            .frame(width: 460)
+        }
+        .alert("Rename Sound Pad", isPresented: Binding(
+            get: { renamingItem != nil },
+            set: { if !$0 { renamingItem = nil } }
+        )) {
+            TextField("New pad name", text: $renameDraft)
+            Button("Save") {
+                if let target = renamingItem {
+                    vm.renameSoundEffect(id: target.id, newName: renameDraft)
+                }
+                renamingItem = nil
+            }
+            Button("Cancel", role: .cancel) {
+                renamingItem = nil
+            }
         }
     }
 }

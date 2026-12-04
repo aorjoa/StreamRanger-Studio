@@ -568,6 +568,22 @@ public enum ComedyVoiceStyle: String, Codable, Sendable, CaseIterable, Identifia
     }
 }
 
+public enum SoundEffectCategory: String, Codable, Sendable, CaseIterable, Identifiable {
+    case studio
+    case nakhom
+    case custom
+
+    public var id: String { rawValue }
+
+    public var displayName: String {
+        switch self {
+        case .studio: return "Studio"
+        case .nakhom: return "Nakhom"
+        case .custom: return "Custom"
+        }
+    }
+}
+
 public struct SoundEffectItem: Codable, Sendable, Identifiable, Hashable {
     public var id: UUID
     public var name: String
@@ -577,6 +593,9 @@ public struct SoundEffectItem: Codable, Sendable, Identifiable, Hashable {
     public var filePath: String?
     public var builtInSynth: BuiltInSoundSynthesis?
     public var volume: Float
+    public var isFavorite: Bool
+    public var category: SoundEffectCategory
+    public var durationSeconds: Double?
 
     public init(
         id: UUID = UUID(),
@@ -586,7 +605,10 @@ public struct SoundEffectItem: Codable, Sendable, Identifiable, Hashable {
         shortcutKey: String? = nil,
         filePath: String? = nil,
         builtInSynth: BuiltInSoundSynthesis? = nil,
-        volume: Float = 0.85
+        volume: Float = 0.85,
+        isFavorite: Bool = false,
+        category: SoundEffectCategory? = nil,
+        durationSeconds: Double? = nil
     ) {
         self.id = id
         self.name = name
@@ -596,23 +618,56 @@ public struct SoundEffectItem: Codable, Sendable, Identifiable, Hashable {
         self.filePath = filePath
         self.builtInSynth = builtInSynth
         self.volume = volume
+        self.isFavorite = isFavorite
+        self.category = category ?? (builtInSynth != nil ? .studio : .custom)
+        self.durationSeconds = durationSeconds
     }
 
+    private enum CodingKeys: String, CodingKey {
+        case id, name, emoji, colorHex, shortcutKey, filePath, builtInSynth, volume
+        case isFavorite, category, durationSeconds
+    }
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        self.id = try c.decode(UUID.self, forKey: .id)
+        self.name = try c.decode(String.self, forKey: .name)
+        self.emoji = try c.decode(String.self, forKey: .emoji)
+        self.colorHex = try c.decode(String.self, forKey: .colorHex)
+        self.shortcutKey = try c.decodeIfPresent(String.self, forKey: .shortcutKey)
+        self.filePath = try c.decodeIfPresent(String.self, forKey: .filePath)
+        self.builtInSynth = try c.decodeIfPresent(BuiltInSoundSynthesis.self, forKey: .builtInSynth)
+        self.volume = try c.decodeIfPresent(Float.self, forKey: .volume) ?? 0.85
+        self.isFavorite = try c.decodeIfPresent(Bool.self, forKey: .isFavorite) ?? false
+        if let decodedCategory = try c.decodeIfPresent(SoundEffectCategory.self, forKey: .category) {
+            self.category = decodedCategory
+        } else if let path = self.filePath, path.localizedCaseInsensitiveContains("Nakhom") {
+            self.category = .nakhom
+        } else {
+            self.category = self.builtInSynth != nil ? .studio : .custom
+        }
+        self.durationSeconds = try c.decodeIfPresent(Double.self, forKey: .durationSeconds)
+    }
+
+    public static let defaultFavoriteSynths: Set<BuiltInSoundSynthesis> = [
+        .applause, .taDa, .rimshot, .comedyBoing, .censorBleep, .laughTrack
+    ]
+
     public static let builtInDefaults: [SoundEffectItem] = [
-        SoundEffectItem(name: "Applause", emoji: "👏", colorHex: "#22C55E", shortcutKey: "1", builtInSynth: .applause),
-        SoundEffectItem(name: "Ta-Da!", emoji: "🎉", colorHex: "#F97316", shortcutKey: "2", builtInSynth: .taDa),
-        SoundEffectItem(name: "Rimshot", emoji: "😂", colorHex: "#EC4899", shortcutKey: "3", builtInSynth: .rimshot),
-        SoundEffectItem(name: "Sad Fail", emoji: "🎺", colorHex: "#6366F1", shortcutKey: "4", builtInSynth: .sadTrombone),
-        SoundEffectItem(name: "Ding!", emoji: "🔔", colorHex: "#3B82F6", shortcutKey: "5", builtInSynth: .ding),
-        SoundEffectItem(name: "Pop Chime", emoji: "✨", colorHex: "#14B8A6", shortcutKey: "6", builtInSynth: .popChime),
-        SoundEffectItem(name: "Airhorn", emoji: "📣", colorHex: "#EF4444", shortcutKey: "7", builtInSynth: .airhorn),
-        SoundEffectItem(name: "Drumroll", emoji: "🥁", colorHex: "#F59E0B", shortcutKey: "8", builtInSynth: .drumroll),
-        SoundEffectItem(name: "Whoosh", emoji: "💨", colorHex: "#06B6D4", shortcutKey: "9", builtInSynth: .whoosh),
-        SoundEffectItem(name: "Suspense", emoji: "🎬", colorHex: "#8B5CF6", shortcutKey: "0", builtInSynth: .suspenseHit),
-        SoundEffectItem(name: "ตึ่งโป๊ะ!", emoji: "🤪", colorHex: "#F97316", builtInSynth: .comedyBoing),
-        SoundEffectItem(name: "ปี๊บเซ็นเซอร์", emoji: "🤬", colorHex: "#EF4444", builtInSynth: .censorBleep),
-        SoundEffectItem(name: "ขำฮาลั่น 555", emoji: "😂", colorHex: "#F59E0B", builtInSynth: .laughTrack),
-        SoundEffectItem(name: "เอ๊ะ?! Scratch", emoji: "💿", colorHex: "#EC4899", builtInSynth: .recordScratch)
+        SoundEffectItem(name: "Applause", emoji: "👏", colorHex: "#22C55E", shortcutKey: "1", builtInSynth: .applause, isFavorite: true, category: .studio),
+        SoundEffectItem(name: "Ta-Da!", emoji: "🎉", colorHex: "#F97316", shortcutKey: "2", builtInSynth: .taDa, isFavorite: true, category: .studio),
+        SoundEffectItem(name: "Rimshot", emoji: "😂", colorHex: "#EC4899", shortcutKey: "3", builtInSynth: .rimshot, isFavorite: true, category: .studio),
+        SoundEffectItem(name: "Sad Fail", emoji: "🎺", colorHex: "#6366F1", shortcutKey: "4", builtInSynth: .sadTrombone, isFavorite: false, category: .studio),
+        SoundEffectItem(name: "Ding!", emoji: "🔔", colorHex: "#3B82F6", shortcutKey: "5", builtInSynth: .ding, isFavorite: false, category: .studio),
+        SoundEffectItem(name: "Pop Chime", emoji: "✨", colorHex: "#14B8A6", shortcutKey: "6", builtInSynth: .popChime, isFavorite: false, category: .studio),
+        SoundEffectItem(name: "Airhorn", emoji: "📣", colorHex: "#EF4444", shortcutKey: "7", builtInSynth: .airhorn, isFavorite: false, category: .studio),
+        SoundEffectItem(name: "Drumroll", emoji: "🥁", colorHex: "#F59E0B", shortcutKey: "8", builtInSynth: .drumroll, isFavorite: false, category: .studio),
+        SoundEffectItem(name: "Whoosh", emoji: "💨", colorHex: "#06B6D4", shortcutKey: "9", builtInSynth: .whoosh, isFavorite: false, category: .studio),
+        SoundEffectItem(name: "Suspense", emoji: "🎬", colorHex: "#8B5CF6", shortcutKey: "0", builtInSynth: .suspenseHit, isFavorite: false, category: .studio),
+        SoundEffectItem(name: "ตึ่งโป๊ะ!", emoji: "🤪", colorHex: "#F97316", builtInSynth: .comedyBoing, isFavorite: true, category: .studio),
+        SoundEffectItem(name: "ปี๊บเซ็นเซอร์", emoji: "🤬", colorHex: "#EF4444", builtInSynth: .censorBleep, isFavorite: true, category: .studio),
+        SoundEffectItem(name: "ขำฮาลั่น 555", emoji: "😂", colorHex: "#F59E0B", builtInSynth: .laughTrack, isFavorite: true, category: .studio),
+        SoundEffectItem(name: "เอ๊ะ?! Scratch", emoji: "💿", colorHex: "#EC4899", builtInSynth: .recordScratch, isFavorite: false, category: .studio)
     ]
 }
 

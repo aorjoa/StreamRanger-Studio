@@ -273,12 +273,32 @@ final class StudioViewModel {
     func loadWorkspace() async {
         do {
             var loaded = try await repository.loadOrCreateDefault()
-            // Automatically merge any newly added built-in soundboard pads into existing studios
+            let nakhomPads = Self.loadInstalledNakhomPack()
+
+            // Automatically merge any newly added built-in & installed Nakhom pads into existing studios
             for idx in loaded.studios.indices {
                 let existingSynths = Set(loaded.studios[idx].soundboard.compactMap(\.builtInSynth))
                 for defaultPad in SoundEffectItem.builtInDefaults {
                     if let synth = defaultPad.builtInSynth, !existingSynths.contains(synth) {
                         loaded.studios[idx].soundboard.append(defaultPad)
+                    }
+                }
+
+                // Seed starter favorites when upgrading a pre-favorites workspace
+                if !loaded.studios[idx].soundboard.contains(where: \.isFavorite) {
+                    for sIdx in loaded.studios[idx].soundboard.indices {
+                        if let synth = loaded.studios[idx].soundboard[sIdx].builtInSynth,
+                           SoundEffectItem.defaultFavoriteSynths.contains(synth) {
+                            loaded.studios[idx].soundboard[sIdx].isFavorite = true
+                        }
+                    }
+                }
+
+                // Merge installed Nakhom sound pack clips (preserving user renames & favorites)
+                let existingPaths = Set(loaded.studios[idx].soundboard.compactMap(\.filePath))
+                for pad in nakhomPads {
+                    if let path = pad.filePath, !existingPaths.contains(path) {
+                        loaded.studios[idx].soundboard.append(pad)
                     }
                 }
             }
@@ -293,7 +313,9 @@ final class StudioViewModel {
                 }
             }
             syncCompositorSnapshot()
-            audioEngine.prewarmSoundboard(activeStudio.soundboard)
+            // Prewarm built-in & favorite pads (large MP3 packs load on-demand off main thread)
+            let prewarmTargets = activeStudio.soundboard.filter { $0.builtInSynth != nil || $0.isFavorite }
+            audioEngine.prewarmSoundboard(prewarmTargets)
         } catch {
             lastStatusMessage = "Workspace load warning: \(error.localizedDescription)"
         }
@@ -313,10 +335,10 @@ final class StudioViewModel {
         if micGranted {
             do {
                 try audioEngine.start(enableMicrophone: true)
-                audioEngine.prewarmSoundboard(activeStudio.soundboard)
+                audioEngine.prewarmSoundboard(activeStudio.soundboard.filter { $0.builtInSynth != nil || $0.isFavorite })
             } catch {
                 try? audioEngine.start(enableMicrophone: false)
-                audioEngine.prewarmSoundboard(activeStudio.soundboard)
+                audioEngine.prewarmSoundboard(activeStudio.soundboard.filter { $0.builtInSynth != nil || $0.isFavorite })
                 lastStatusMessage = "Audio running in soundboard-only mode (\(error.localizedDescription))"
             }
         }
@@ -791,6 +813,33 @@ final class StudioViewModel {
         }
     }
 
+    func stopAllSoundEffects() {
+        audioEngine.stopAllSoundEffects()
+        lastStatusMessage = "Stopped active sound effects"
+    }
+
+    func toggleFavoriteSoundEffect(id: UUID) {
+        var studio = activeStudio
+        guard let idx = studio.soundboard.firstIndex(where: { $0.id == id }) else { return }
+        studio.soundboard[idx].isFavorite.toggle()
+        let item = studio.soundboard[idx]
+        activeStudio = studio
+        if item.isFavorite {
+            audioEngine.prewarmSoundboard([item])
+        }
+        lastStatusMessage = item.isFavorite ? "Added '\(item.name)' to Favorites ★" : "Removed '\(item.name)' from Favorites"
+    }
+
+    func renameSoundEffect(id: UUID, newName: String) {
+        let trimmed = newName.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return }
+        var studio = activeStudio
+        guard let idx = studio.soundboard.firstIndex(where: { $0.id == id }) else { return }
+        studio.soundboard[idx].name = trimmed
+        activeStudio = studio
+        lastStatusMessage = "Renamed sound pad to '\(trimmed)'"
+    }
+
     func importCustomSoundEffect(url: URL) {
         var studio = activeStudio
         let name = url.deletingPathExtension().lastPathComponent
@@ -798,12 +847,106 @@ final class StudioViewModel {
             name: name,
             emoji: "🎵",
             colorHex: "#6366F1",
-            filePath: url.path
+            filePath: url.path,
+            isFavorite: true,
+            category: .custom
         )
         studio.soundboard.append(item)
         activeStudio = studio
         audioEngine.prewarmSoundboard([item])
         lastStatusMessage = "Added custom sound effect: \(name)"
+    }
+
+    func importNakhomPackZip(url: URL) {
+        let destDir = Self.nakhomPackDirectory
+        lastStatusMessage = "Importing sound pack \(url.lastPathComponent)…"
+        Task {
+            do {
+                try await Task.detached(priority: .userInitiated) {
+                    try FileManager.default.createDirectory(at: destDir, withIntermediateDirectories: true)
+                    let proc = Process()
+                    proc.executableURL = URL(fileURLWithPath: "/usr/bin/unzip")
+                    proc.arguments = ["-o", "-j", url.path, "-d", destDir.path]
+                    try proc.run()
+                    proc.waitUntilExit()
+                    guard proc.terminationStatus == 0 else {
+                        throw NSError(domain: "StreamRanger.SoundPack", code: Int(proc.terminationStatus), userInfo: [NSLocalizedDescriptionKey: "Failed to unzip sound pack."])
+                    }
+                }.value
+
+                let pads = Self.loadInstalledNakhomPack()
+                var studio = activeStudio
+                let existingPaths = Set(studio.soundboard.compactMap(\.filePath))
+                var added = 0
+                for pad in pads {
+                    if let path = pad.filePath, !existingPaths.contains(path) {
+                        studio.soundboard.append(pad)
+                        added += 1
+                    }
+                }
+                activeStudio = studio
+                lastStatusMessage = "Imported Nakhom pack (\(added) new clips, \(pads.count) total)"
+            } catch {
+                lastStatusMessage = "Pack import failed: \(error.localizedDescription)"
+            }
+        }
+    }
+
+    private static var nakhomPackDirectory: URL {
+        let appSupport = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
+            ?? FileManager.default.temporaryDirectory
+        return appSupport
+            .appendingPathComponent("StreamRanger", isDirectory: true)
+            .appendingPathComponent("SoundPacks", isDirectory: true)
+            .appendingPathComponent("Nakhom", isDirectory: true)
+    }
+
+    private static func loadInstalledNakhomPack() -> [SoundEffectItem] {
+        let dir = nakhomPackDirectory
+        guard let files = try? FileManager.default.contentsOfDirectory(at: dir, includingPropertiesForKeys: nil) else {
+            return []
+        }
+
+        // Parse optional timestamps.csv for exact durations
+        var durationsByFile: [String: Double] = [:]
+        let csvURL = dir.appendingPathComponent("timestamps.csv")
+        if let rawCSV = try? String(contentsOf: csvURL, encoding: .utf8) {
+            let cleaned = rawCSV.replacingOccurrences(of: "\u{FEFF}", with: "")
+            for line in cleaned.components(separatedBy: .newlines).dropFirst() {
+                let cols = line.trimmingCharacters(in: .whitespacesAndNewlines).components(separatedBy: ",")
+                if cols.count >= 4, let sec = Double(cols[3].trimmingCharacters(in: .whitespaces)) {
+                    durationsByFile[cols[0].trimmingCharacters(in: .whitespaces)] = sec
+                }
+            }
+        }
+
+        let audioExts: Set<String> = ["mp3", "wav", "m4a", "aiff", "caf"]
+        let audioFiles = files
+            .filter { audioExts.contains($0.pathExtension.lowercased()) }
+            .sorted { $0.lastPathComponent.localizedStandardCompare($1.lastPathComponent) == .orderedAscending }
+
+        let palette = ["#F97316", "#EF4444", "#F59E0B", "#EC4899", "#14B8A6", "#8B5CF6"]
+        return audioFiles.enumerated().map { idx, fileURL in
+            let filename = fileURL.lastPathComponent
+            let base = fileURL.deletingPathExtension().lastPathComponent
+            let displayName: String
+            if base.lowercased().hasPrefix("sfx_") {
+                let num = base.dropFirst(4)
+                displayName = "Nakhom #\(num)"
+            } else {
+                displayName = base
+            }
+            return SoundEffectItem(
+                name: displayName,
+                emoji: "🤣",
+                colorHex: palette[idx % palette.count],
+                filePath: fileURL.path,
+                volume: 0.95,
+                isFavorite: false,
+                category: .nakhom,
+                durationSeconds: durationsByFile[filename]
+            )
+        }
     }
 
     func createCustomVoicePad(name: String, phrase: String, style: ComedyVoiceStyle) {
@@ -834,7 +977,9 @@ final class StudioViewModel {
                     emoji: "🗣️",
                     colorHex: colorHex,
                     filePath: outURL.path,
-                    volume: 1.0
+                    volume: 1.0,
+                    isFavorite: true,
+                    category: .custom
                 )
                 var studio = activeStudio
                 studio.soundboard.append(item)

@@ -212,6 +212,20 @@ public final class StudioAudioEngine: @unchecked Sendable {
         }
     }
 
+    /// Immediately silences all active soundboard voices and restores mic ducking.
+    public func stopAllSoundEffects() {
+        audioControlQueue.async { [weak self] in
+            guard let self else { return }
+            for player in self.sfxPlayers {
+                if player.engine === self.engine && player.isPlaying {
+                    player.stop()
+                }
+            }
+            self.activeSFXCount = 0
+            self.updateMicOutputVolumeOnControlQueue()
+        }
+    }
+
     /// Triggers a soundboard cue safely off the main thread with full format and engine-state guards.
     public func triggerSoundEffect(_ item: SoundEffectItem) {
         let currentFormat = cacheLock.withLock { sfxFormat }

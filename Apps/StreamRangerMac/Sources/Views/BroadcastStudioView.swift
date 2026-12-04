@@ -8,6 +8,7 @@ enum InspectorTab: String, CaseIterable, Identifiable {
     case engagement = "Chat"
     case brand = "Brand"
     case vibe = "Vibe"
+    case soundboard = "SFX"
     case host = "Host"
     case destinations = "Live"
 
@@ -18,6 +19,7 @@ enum InspectorTab: String, CaseIterable, Identifiable {
         case .engagement: return .chat
         case .brand: return .brand
         case .vibe: return .cuteCam
+        case .soundboard: return .soundboard
         case .host: return .teleprompter
         case .destinations: return .goLive
         }
@@ -28,6 +30,7 @@ enum InspectorTab: String, CaseIterable, Identifiable {
         case .engagement: return "bubble.left.and.text.bubble.right.fill"
         case .brand: return "paintbrush.pointed.fill"
         case .vibe: return "wand.and.stars"
+        case .soundboard: return "speaker.wave.3.fill"
         case .host: return "text.viewfinder"
         case .destinations: return "antenna.radiowaves.left.and.right"
         }
@@ -782,7 +785,9 @@ struct BroadcastStudioView: View {
                 case .brand:
                     BrandMediaTabView(vm: vm)
                 case .vibe:
-                    VibeSoundboardTabView(vm: vm)
+                    VibeSoundboardTabView(vm: vm, onOpenSoundboardTab: { selectedTab = .soundboard })
+                case .soundboard:
+                    SoundboardTabView(vm: vm)
                 case .host:
                     HostToolsTabView(vm: vm)
                 case .destinations:
