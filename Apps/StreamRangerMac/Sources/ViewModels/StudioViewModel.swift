@@ -294,10 +294,16 @@ final class StudioViewModel {
                     }
                 }
 
+                // Remove stale Nakhom pads whose old MP3 files were deleted/replaced
+                loaded.studios[idx].soundboard.removeAll { item in
+                    guard item.category == .nakhom, let path = item.filePath else { return false }
+                    return !FileManager.default.fileExists(atPath: path)
+                }
+
                 // Merge installed Nakhom sound pack clips (preserving user renames & favorites)
-                let existingPaths = Set(loaded.studios[idx].soundboard.compactMap(\.filePath))
+                let existingPaths = Set(loaded.studios[idx].soundboard.compactMap(\.filePath).map { $0.precomposedStringWithCanonicalMapping })
                 for pad in nakhomPads {
-                    if let path = pad.filePath, !existingPaths.contains(path) {
+                    if let path = pad.filePath, !existingPaths.contains(path.precomposedStringWithCanonicalMapping) {
                         loaded.studios[idx].soundboard.append(pad)
                     }
                 }
@@ -859,14 +865,34 @@ final class StudioViewModel {
 
     func importNakhomPackZip(url: URL) {
         let destDir = Self.nakhomPackDirectory
-        lastStatusMessage = "Importing sound pack \(url.lastPathComponent)…"
+        lastStatusMessage = "Replacing Nakhom sound pack with \(url.lastPathComponent)…"
         Task {
             do {
                 try await Task.detached(priority: .userInitiated) {
+                    if FileManager.default.fileExists(atPath: destDir.path) {
+                        try FileManager.default.removeItem(at: destDir)
+                    }
                     try FileManager.default.createDirectory(at: destDir, withIntermediateDirectories: true)
+
+                    // Use Python zipfile so UTF-8 Thai filenames inside the zip never get mangled
                     let proc = Process()
-                    proc.executableURL = URL(fileURLWithPath: "/usr/bin/unzip")
-                    proc.arguments = ["-o", "-j", url.path, "-d", destDir.path]
+                    proc.executableURL = URL(fileURLWithPath: "/usr/bin/python3")
+                    proc.arguments = [
+                        "-c",
+                        """
+                        import os, sys, shutil, zipfile
+                        zip_path, dst = sys.argv[1], sys.argv[2]
+                        with zipfile.ZipFile(zip_path) as z:
+                            for info in z.infolist():
+                                if info.is_dir(): continue
+                                base = os.path.basename(info.filename)
+                                if not base: continue
+                                with z.open(info) as s, open(os.path.join(dst, base), "wb") as o:
+                                    shutil.copyfileobj(s, o)
+                        """,
+                        url.path,
+                        destDir.path
+                    ]
                     try proc.run()
                     proc.waitUntilExit()
                     guard proc.terminationStatus == 0 else {
@@ -876,16 +902,10 @@ final class StudioViewModel {
 
                 let pads = Self.loadInstalledNakhomPack()
                 var studio = activeStudio
-                let existingPaths = Set(studio.soundboard.compactMap(\.filePath))
-                var added = 0
-                for pad in pads {
-                    if let path = pad.filePath, !existingPaths.contains(path) {
-                        studio.soundboard.append(pad)
-                        added += 1
-                    }
-                }
+                studio.soundboard.removeAll { $0.category == .nakhom }
+                studio.soundboard.append(contentsOf: pads)
                 activeStudio = studio
-                lastStatusMessage = "Imported Nakhom pack (\(added) new clips, \(pads.count) total)"
+                lastStatusMessage = "Replaced Nakhom pack (\(pads.count) clips loaded)"
             } catch {
                 lastStatusMessage = "Pack import failed: \(error.localizedDescription)"
             }
@@ -907,15 +927,27 @@ final class StudioViewModel {
             return []
         }
 
-        // Parse optional timestamps.csv for exact durations
+        // Parse optional timestamps.csv for exact durations & clean Thai phrases (NFC-normalized keys)
         var durationsByFile: [String: Double] = [:]
+        var phrasesByFile: [String: String] = [:]
         let csvURL = dir.appendingPathComponent("timestamps.csv")
         if let rawCSV = try? String(contentsOf: csvURL, encoding: .utf8) {
             let cleaned = rawCSV.replacingOccurrences(of: "\u{FEFF}", with: "")
             for line in cleaned.components(separatedBy: .newlines).dropFirst() {
-                let cols = line.trimmingCharacters(in: .whitespacesAndNewlines).components(separatedBy: ",")
-                if cols.count >= 4, let sec = Double(cols[3].trimmingCharacters(in: .whitespaces)) {
-                    durationsByFile[cols[0].trimmingCharacters(in: .whitespaces)] = sec
+                let trimmedLine = line.trimmingCharacters(in: .whitespacesAndNewlines)
+                guard !trimmedLine.isEmpty else { continue }
+                let cols = trimmedLine.components(separatedBy: ",")
+                if cols.count >= 4 {
+                    let key = cols[0].trimmingCharacters(in: .whitespaces).precomposedStringWithCanonicalMapping
+                    if let sec = Double(cols[3].trimmingCharacters(in: .whitespaces)) {
+                        durationsByFile[key] = sec
+                    }
+                    if cols.count >= 5 {
+                        let phrase = cols.dropFirst(4).joined(separator: ",").trimmingCharacters(in: .whitespaces)
+                        if !phrase.isEmpty {
+                            phrasesByFile[key] = phrase
+                        }
+                    }
                 }
             }
         }
@@ -927,14 +959,19 @@ final class StudioViewModel {
 
         let palette = ["#F97316", "#EF4444", "#F59E0B", "#EC4899", "#14B8A6", "#8B5CF6"]
         return audioFiles.enumerated().map { idx, fileURL in
-            let filename = fileURL.lastPathComponent
-            let base = fileURL.deletingPathExtension().lastPathComponent
+            let filenameKey = fileURL.lastPathComponent.precomposedStringWithCanonicalMapping
+            let base = fileURL.deletingPathExtension().lastPathComponent.precomposedStringWithCanonicalMapping
+
             let displayName: String
-            if base.lowercased().hasPrefix("sfx_") {
+            if let csvPhrase = phrasesByFile[filenameKey], !csvPhrase.isEmpty {
+                displayName = csvPhrase
+            } else if base.lowercased().hasPrefix("sfx_") {
                 let num = base.dropFirst(4)
                 displayName = "Nakhom #\(num)"
             } else {
-                displayName = base
+                // Strip leading numeric prefix like "01_" and turn underscores into clean spaces
+                let stripped = base.replacingOccurrences(of: #"^\d+_"#, with: "", options: .regularExpression)
+                displayName = stripped.replacingOccurrences(of: "_", with: " ")
             }
             return SoundEffectItem(
                 name: displayName,
@@ -944,7 +981,7 @@ final class StudioViewModel {
                 volume: 0.95,
                 isFavorite: false,
                 category: .nakhom,
-                durationSeconds: durationsByFile[filename]
+                durationSeconds: durationsByFile[filenameKey]
             )
         }
     }

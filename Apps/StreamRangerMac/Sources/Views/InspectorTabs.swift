@@ -906,9 +906,10 @@ private struct SoundEffectPadTile: View {
                     StudioIconView(icon: icon, size: 30)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(item.name)
-                            .font(.system(size: 13.5, weight: .bold))
+                            .font(.system(size: 13, weight: .bold))
                             .foregroundStyle(.white)
-                            .lineLimit(1)
+                            .lineLimit(2)
+                            .multilineTextAlignment(.leading)
                             .padding(.trailing, 18)
 
                         if let dur = item.durationSeconds {
@@ -928,7 +929,8 @@ private struct SoundEffectPadTile: View {
                     Spacer(minLength: 0)
                 }
                 .padding(.horizontal, 10)
-                .frame(maxWidth: .infinity, minHeight: 62)
+                .padding(.vertical, 8)
+                .frame(maxWidth: .infinity, minHeight: 68)
                 .background(padColor.opacity(0.22))
                 .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
                 .overlay(
@@ -937,6 +939,7 @@ private struct SoundEffectPadTile: View {
                 )
             }
             .buttonStyle(.plain)
+            .help(item.name)
 
             Button(action: onToggleFavorite) {
                 Image(systemName: item.isFavorite ? "star.fill" : "star")
