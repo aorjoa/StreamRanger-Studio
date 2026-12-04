@@ -1,0 +1,60 @@
+name: StreamRanger
+options:
+  bundleIdPrefix: com.streamranger
+  deploymentTarget:
+    macOS: "26.0"
+  xcodeVersion: "16.0"
+  createIntermediateGroups: true
+
+packages:
+  StreamRangerCore:
+    path: Packages/StreamRangerCore
+  StreamRangerMedia:
+    path: Packages/StreamRangerMedia
+  StreamRangerStreaming:
+    path: Packages/StreamRangerStreaming
+  StreamRangerAI:
+    path: Packages/StreamRangerAI
+
+targets:
+  StreamRanger:
+    type: application
+    platform: macOS
+    deploymentTarget: "26.0"
+    sources:
+      - path: Apps/StreamRangerMac/Sources
+      - path: Apps/StreamRangerMac/Resources/Icons
+        buildPhase: resources
+    dependencies:
+      - package: StreamRangerCore
+      - package: StreamRangerMedia
+      - package: StreamRangerStreaming
+      - package: StreamRangerAI
+    settings:
+      base:
+        PRODUCT_NAME: StreamRanger
+        PRODUCT_BUNDLE_IDENTIFIER: com.streamranger.mac
+        SWIFT_VERSION: "6.0"
+        ARCHS: arm64
+        ONLY_ACTIVE_ARCH: YES
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_IDENTITY: "-"
+        ENABLE_HARDENED_RUNTIME: NO
+        COMBINE_HIDPI_IMAGES: YES
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: StreamRanger
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.video
+        INFOPLIST_KEY_NSCameraUsageDescription: StreamRanger uses your camera for live broadcast compositing and local multi-track recording.
+        INFOPLIST_KEY_NSMicrophoneUsageDescription: StreamRanger captures your microphone for live streaming, Voice FX, and uncompressed multi-track recording.
+        INFOPLIST_KEY_NSScreenCaptureUsageDescription: StreamRanger captures your display or application windows for live screen sharing.
+        INFOPLIST_KEY_NSSpeechRecognitionUsageDescription: StreamRanger transcribes your local recordings on-device to generate AI Clips.
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+
+schemes:
+  StreamRanger:
+    build:
+      targets:
+        StreamRanger: all
+    run:
+      config: Debug

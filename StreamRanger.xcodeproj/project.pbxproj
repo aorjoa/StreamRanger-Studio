@@ -1,0 +1,803 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		020DC6003F16C4515C903337 /* TeleprompterWindowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAF522DD45663AD34A471F8F /* TeleprompterWindowView.swift */; };
+		057C4F39E17EAEAA2ABF92E4 /* icon_react_sparkles.png in Resources */ = {isa = PBXBuildFile; fileRef = 15D9FD8B42F3EF1249328EC5 /* icon_react_sparkles.png */; };
+		07260A2188E3A7CA478635F1 /* icon_recordings.png in Resources */ = {isa = PBXBuildFile; fileRef = 8131B065EB1A3EFBE15B62DA /* icon_recordings.png */; };
+		07E9D9D0F7F56075959B65C9 /* icon_invite_guest.png in Resources */ = {isa = PBXBuildFile; fileRef = 0CFCE59722B322DC315312F1 /* icon_invite_guest.png */; };
+		0AEA33C8E2C7546E3E4A70AC /* icon_chat.png in Resources */ = {isa = PBXBuildFile; fileRef = E80AE6E0B3FF79EB60A47D74 /* icon_chat.png */; };
+		0BA8AE0EBD40BD1376ADEFD2 /* icon_filter_golden.png in Resources */ = {isa = PBXBuildFile; fileRef = 63805445802533E992967BAB /* icon_filter_golden.png */; };
+		0BFB83BF6066A5CECC9386B0 /* icon_frame_hearts.png in Resources */ = {isa = PBXBuildFile; fileRef = 930EACB6BF8292B710CFA1A4 /* icon_frame_hearts.png */; };
+		0C377CD928A4AB84A43AD34B /* icon_sfx_drumroll.png in Resources */ = {isa = PBXBuildFile; fileRef = 23B5619A364FC4AC714D54E1 /* icon_sfx_drumroll.png */; };
+		0F467E23F12B08B025BA1EDB /* icon_filter_cinema.png in Resources */ = {isa = PBXBuildFile; fileRef = 621C12DCCBFEA1ED527C5327 /* icon_filter_cinema.png */; };
+		0F8841A7B03F1E48C1C405DC /* icon_cam_on.png in Resources */ = {isa = PBXBuildFile; fileRef = E4C5A9A35061CA61FE4032FE /* icon_cam_on.png */; };
+		1192D7C25FF7844E4AA09492 /* icon_layout_grid.png in Resources */ = {isa = PBXBuildFile; fileRef = A70151202846A88B4ACCE67A /* icon_layout_grid.png */; };
+		15BBFA00B3A2BC060F50A325 /* icon_voice_fx.png in Resources */ = {isa = PBXBuildFile; fileRef = E8EA3FFCED1CC7E608ECAA88 /* icon_voice_fx.png */; };
+		16C14C1D0993C831DC84240B /* icon_sfx_bleep.png in Resources */ = {isa = PBXBuildFile; fileRef = 0C3878ACE74D977AAED888F9 /* icon_sfx_bleep.png */; };
+		1B70F2DF97ACFA03C7EEC754 /* StudioTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE33CAC18AC9D9684D906AC1 /* StudioTheme.swift */; };
+		25FF2FD5808641628F016D51 /* icon_sfx_applause.png in Resources */ = {isa = PBXBuildFile; fileRef = 60E27D628BEB54308F77A100 /* icon_sfx_applause.png */; };
+		294FD70D98E4AD699051B2AF /* icon_import_logo.png in Resources */ = {isa = PBXBuildFile; fileRef = 8D109A11F52929FBD97B4389 /* icon_import_logo.png */; };
+		2EEBFA116E547DB5987FB7FD /* icon_sfx_airhorn.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CB746F0FC49BEE4D1BBEB99 /* icon_sfx_airhorn.png */; };
+		314BFCE9943A42D2764637F8 /* icon_filter_peach.png in Resources */ = {isa = PBXBuildFile; fileRef = 71F94157D2DC0C1CF079A635 /* icon_filter_peach.png */; };
+		325BB099F24BBA7DDCB8057A /* icon_sfx_voice_pad.png in Resources */ = {isa = PBXBuildFile; fileRef = 76347C20565F939E0FBDE94E /* icon_sfx_voice_pad.png */; };
+		35C850DBBA86266A657ABE09 /* icon_ar_sakura_crown.png in Resources */ = {isa = PBXBuildFile; fileRef = 5BC7578160802679F6209083 /* icon_ar_sakura_crown.png */; };
+		38B558EA9FD91831F11F97A5 /* icon_sfx_ding.png in Resources */ = {isa = PBXBuildFile; fileRef = 0464ADF9A4A0BF826CF189A4 /* icon_sfx_ding.png */; };
+		3907369E03ADD228D338D838 /* icon_poll.png in Resources */ = {isa = PBXBuildFile; fileRef = 45B4EBD2302F7B595F5B5FFF /* icon_poll.png */; };
+		3D6D545EFDCFDFBBCBA811E6 /* icon_frame_ribbon.png in Resources */ = {isa = PBXBuildFile; fileRef = 0B0156FF40787F04C0DBC977 /* icon_frame_ribbon.png */; };
+		3E9D9E7B97CD5401A8A659D9 /* StreamRangerAI in Frameworks */ = {isa = PBXBuildFile; productRef = 259520A396333ABCB905E724 /* StreamRangerAI */; };
+		44E85E7AEA00458C0D886DF3 /* icon_sfx_suspense.png in Resources */ = {isa = PBXBuildFile; fileRef = E5326D83F31E0BBD812E2D24 /* icon_sfx_suspense.png */; };
+		4747B2D04DDA7C41DEFF30E5 /* BroadcastStudioView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11020456153F313BBB4871E4 /* BroadcastStudioView.swift */; };
+		47D43868C57E3F3C24375C9A /* icon_teleprompter.png in Resources */ = {isa = PBXBuildFile; fileRef = D4A7F0092802AE0724429D60 /* icon_teleprompter.png */; };
+		4E0B31C0993F9D8BD5CBCEB8 /* icon_sidebar_toggle.png in Resources */ = {isa = PBXBuildFile; fileRef = B15BE61C214C2C297B56AECF /* icon_sidebar_toggle.png */; };
+		4F731541AD2ECB52A4D517A1 /* icon_filter_milk.png in Resources */ = {isa = PBXBuildFile; fileRef = 3A354D65694EAB337C02E3AB /* icon_filter_milk.png */; };
+		52659C73324608D38C66FD20 /* icon_sfx_pop_chime.png in Resources */ = {isa = PBXBuildFile; fileRef = 3E63A3B426D2DFEA40431B52 /* icon_sfx_pop_chime.png */; };
+		5506AEDC67BB6E429876258C /* icon_share_screen.png in Resources */ = {isa = PBXBuildFile; fileRef = B497E0F212621B97D4C9934E /* icon_share_screen.png */; };
+		55AB505E69DAB07DB5D7BE76 /* icon_react_strobe.png in Resources */ = {isa = PBXBuildFile; fileRef = 793D78E5B9BE6D63DF15482B /* icon_react_strobe.png */; };
+		5855F732818927B8E69E45CE /* icon_ar_angel_halo.png in Resources */ = {isa = PBXBuildFile; fileRef = CDA22239BAC99D32021AFDF7 /* icon_ar_angel_halo.png */; };
+		588CD1C328840411AD0CE335 /* icon_ar_bunny_ears.png in Resources */ = {isa = PBXBuildFile; fileRef = B348234FF0A33B9978CF8CA3 /* icon_ar_bunny_ears.png */; };
+		59620BC5372B7AF79AE891D3 /* icon_ar_none.png in Resources */ = {isa = PBXBuildFile; fileRef = D45B3BABB383C01E170CEA03 /* icon_ar_none.png */; };
+		5EDDEE597451C872900128BC /* icon_speaker_off.png in Resources */ = {isa = PBXBuildFile; fileRef = 04EFCA0EE7817362FE4D351F /* icon_speaker_off.png */; };
+		5F0965363B06265F996D2A1F /* icon_landscape_16_9.png in Resources */ = {isa = PBXBuildFile; fileRef = 8AE4E9AEA8995F4CC24EAB95 /* icon_landscape_16_9.png */; };
+		5F6AF8EE9C95F081CD7E2275 /* icon_go_live.png in Resources */ = {isa = PBXBuildFile; fileRef = 1867F45EC525AA42FC1B05DE /* icon_go_live.png */; };
+		5FA13DCDAE589DF892FDFBF1 /* icon_filter_daylight.png in Resources */ = {isa = PBXBuildFile; fileRef = B25666D86A8E089DA4A4EEEA /* icon_filter_daylight.png */; };
+		6032A29EF7A18CB007CC4E05 /* icon_mic_off.png in Resources */ = {isa = PBXBuildFile; fileRef = 9F106C44A69910AB0FC34B2B /* icon_mic_off.png */; };
+		63156236D3C7F5CFD397DDDE /* icon_new_studio.png in Resources */ = {isa = PBXBuildFile; fileRef = 693B9E2F470D9F26BFB0F378 /* icon_new_studio.png */; };
+		6445D338932E8C120ECE8780 /* icon_ai_backdrop.png in Resources */ = {isa = PBXBuildFile; fileRef = 10783743A4BE7A3D062410CD /* icon_ai_backdrop.png */; };
+		663BF029CDF7131D823C6C4B /* icon_cute_cam.png in Resources */ = {isa = PBXBuildFile; fileRef = 9C10A0491F5F1E57A3811A2B /* icon_cute_cam.png */; };
+		66F02BD9F84172305AA701B8 /* icon_ar_heart_crown.png in Resources */ = {isa = PBXBuildFile; fileRef = A3EB67FE6EC45BB858679022 /* icon_ar_heart_crown.png */; };
+		6983CBF1C5239D12F91F6DCD /* icon_qr_code.png in Resources */ = {isa = PBXBuildFile; fileRef = 461A6070DCF49C1BBA6FDB9F /* icon_qr_code.png */; };
+		708C299AA35F8701FA3C0ED9 /* icon_audio_mixer.png in Resources */ = {isa = PBXBuildFile; fileRef = F2394BB70AE60861C4C51CBB /* icon_audio_mixer.png */; };
+		70F3FA64DD2C37D37AFF80B4 /* icon_soundboard.png in Resources */ = {isa = PBXBuildFile; fileRef = C2C7FA91821ACF9C092D0DAB /* icon_soundboard.png */; };
+		710AACF6193E3621E6464795 /* icon_filter_sakura.png in Resources */ = {isa = PBXBuildFile; fileRef = 91FC564F6B3146FD872DC7FA /* icon_filter_sakura.png */; };
+		767986715732D5C19E0ACDDD /* StreamRangerCore in Frameworks */ = {isa = PBXBuildFile; productRef = D0C17A6819FAFD4A60B3FED0 /* StreamRangerCore */; };
+		76CB4F8097F948286A134C78 /* icon_filter_natural.png in Resources */ = {isa = PBXBuildFile; fileRef = 6F0631714B2BE5BA403EEEF8 /* icon_filter_natural.png */; };
+		77DFFECD0FEB390533B1BBB0 /* icon_layout_pip.png in Resources */ = {isa = PBXBuildFile; fileRef = ABF10A5F6E2B1304C49C57E2 /* icon_layout_pip.png */; };
+		7A71554BC43A1CC635FE415B /* icon_sfx_laugh.png in Resources */ = {isa = PBXBuildFile; fileRef = 7F92089BEC351C11B7971F00 /* icon_sfx_laugh.png */; };
+		7D430E47080B303EB1158B40 /* icon_sfx_sad_fail.png in Resources */ = {isa = PBXBuildFile; fileRef = 47FA14665BF6D96A7F826569 /* icon_sfx_sad_fail.png */; };
+		86747331D5995DA15A48BF11 /* icon_brand.png in Resources */ = {isa = PBXBuildFile; fileRef = B9C808EC85A15EEFA9682DBB /* icon_brand.png */; };
+		8A9A6A3CA9FD25E8D12F9A7F /* icon_studio_notes.png in Resources */ = {isa = PBXBuildFile; fileRef = EB9F5F12BC43A5B14DD71E09 /* icon_studio_notes.png */; };
+		8F17C146EB7D2C1DC02A85CF /* icon_layout_screen_strip.png in Resources */ = {isa = PBXBuildFile; fileRef = C6C3A8D8750417C688EDEAED /* icon_layout_screen_strip.png */; };
+		90F7ADF40502A28566A77170 /* icon_team_workspace.png in Resources */ = {isa = PBXBuildFile; fileRef = 41BF7CCBA1D439BCCCDA798C /* icon_team_workspace.png */; };
+		91DA6B88FCC6A58858081B6E /* icon_sfx_rimshot.png in Resources */ = {isa = PBXBuildFile; fileRef = 34B01149157BA167825E760A /* icon_sfx_rimshot.png */; };
+		97E969B8A3E6F5AFDC5E6F27 /* icon_play_clip.png in Resources */ = {isa = PBXBuildFile; fileRef = E8859FF3C0677DA83533AE35 /* icon_play_clip.png */; };
+		9A44D977E3A75531342BC9C5 /* icon_layout_screen_host.png in Resources */ = {isa = PBXBuildFile; fileRef = C3C38755369945DA125A6619 /* icon_layout_screen_host.png */; };
+		A1E104C7A4D5EA9781891E9E /* icon_filter_neon.png in Resources */ = {isa = PBXBuildFile; fileRef = 3560217F87649E272B7480AC /* icon_filter_neon.png */; };
+		A72739D710C18B9C317A483D /* icon_filter_warm.png in Resources */ = {isa = PBXBuildFile; fileRef = 755367FFE8A4219E26A2D48C /* icon_filter_warm.png */; };
+		A8E1A8FA46F60517AE437816 /* icon_speaker_on.png in Resources */ = {isa = PBXBuildFile; fileRef = CFE03EE006C6F27260A3D347 /* icon_speaker_on.png */; };
+		B2D612001E442DC81F82B0CF /* icon_record.png in Resources */ = {isa = PBXBuildFile; fileRef = 00C0BEF21FD0EB0F5C995EE3 /* icon_record.png */; };
+		B38F2EB61200A2D196082099 /* icon_sfx_tada.png in Resources */ = {isa = PBXBuildFile; fileRef = 191852115D82744173E27DE0 /* icon_sfx_tada.png */; };
+		B52B91E7B3F263B0C651DB36 /* InspectorTabs.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE6145CCA95E06BC7BA88B13 /* InspectorTabs.swift */; };
+		B60BE9F8EFB54CB6350A7B95 /* icon_react_hearts.png in Resources */ = {isa = PBXBuildFile; fileRef = 82294CFA81EE2456D220B5F8 /* icon_react_hearts.png */; };
+		B7E309921AFD2B54E184D3AC /* icon_portrait_9_16.png in Resources */ = {isa = PBXBuildFile; fileRef = 3A4F9B0069E57470F378D9B1 /* icon_portrait_9_16.png */; };
+		B82F95493FEE1B534268280F /* icon_ar_star_glasses.png in Resources */ = {isa = PBXBuildFile; fileRef = 83A6100F5F8A21789EB49922 /* icon_ar_star_glasses.png */; };
+		BA5ECBE9C2A655EB8C44A5A6 /* icon_cam_off.png in Resources */ = {isa = PBXBuildFile; fileRef = 1B748D4F1E694987AB98A06A /* icon_cam_off.png */; };
+		BBDADD7C573B666EB7257802 /* StreamRangerMedia in Frameworks */ = {isa = PBXBuildFile; productRef = AC55711E13FEA89E4AD2D1C5 /* StreamRangerMedia */; };
+		C15EEC55950DD2BB097BF0B4 /* StreamRangerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = D757802E4C46F4C8856FA091 /* StreamRangerApp.swift */; };
+		C4EB18CF24EA49FAFF25E8C6 /* icon_ar_fairy_aura.png in Resources */ = {isa = PBXBuildFile; fileRef = 3D81FF3066A926829A7236D7 /* icon_ar_fairy_aura.png */; };
+		CFBB4BE79719884F23C357D3 /* StreamRangerStreaming in Frameworks */ = {isa = PBXBuildFile; productRef = 6C8347CCC8FAB960A3C5F3E4 /* StreamRangerStreaming */; };
+		D7332D65BC49C70D5600EA33 /* icon_react_confetti.png in Resources */ = {isa = PBXBuildFile; fileRef = BB1D869A8003C581B07E526A /* icon_react_confetti.png */; };
+		D81492D80162CE71BFD3A246 /* icon_layout_split.png in Resources */ = {isa = PBXBuildFile; fileRef = DCA8F844BE711F2B5C695384 /* icon_layout_split.png */; };
+		D8CC6A78979C8AA23AAE081E /* StudioViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0671309E5159DD5BB0480E29 /* StudioViewModel.swift */; };
+		E1E64E791D874D94A955C206 /* icon_sfx_boing.png in Resources */ = {isa = PBXBuildFile; fileRef = A3589B678B0829B8FE445F5C /* icon_sfx_boing.png */; };
+		E2138F7DADCA172B49B5EB3C /* icon_filter_soft.png in Resources */ = {isa = PBXBuildFile; fileRef = 60258D59A6323260AB4ED722 /* icon_filter_soft.png */; };
+		E4B83446ECEB236A013C74BA /* icon_react_fire.png in Resources */ = {isa = PBXBuildFile; fileRef = AAD2860D21A7286A49FB8D12 /* icon_react_fire.png */; };
+		E758A89ECD0C2AF8878412A2 /* icon_scene_folder.png in Resources */ = {isa = PBXBuildFile; fileRef = 08DAC3444049349A2C67EEB7 /* icon_scene_folder.png */; };
+		ED3C2ECE8E55188C78032C1F /* icon_filter_bw.png in Resources */ = {isa = PBXBuildFile; fileRef = B56D9687818911FD9FD6EA1D /* icon_filter_bw.png */; };
+		EE21E6F7A2026B45D3DE5193 /* icon_sfx_scratch.png in Resources */ = {isa = PBXBuildFile; fileRef = ED777AD09C82E9EB42245725 /* icon_sfx_scratch.png */; };
+		F4DCE797C02B7417B57D90BA /* icon_frame_twinkle.png in Resources */ = {isa = PBXBuildFile; fileRef = CD46D58FF8C72BD208054CCE /* icon_frame_twinkle.png */; };
+		F6EC5189BBE74B79025F381B /* icon_ar_cat_ears.png in Resources */ = {isa = PBXBuildFile; fileRef = 4B57004295C9CC86223048FF /* icon_ar_cat_ears.png */; };
+		F836C0E8357D9E234648C075 /* MetalPreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E119185A51F0AA8A9DB81E7 /* MetalPreviewView.swift */; };
+		FAD028D4463EEE72362943FA /* icon_layout_solo.png in Resources */ = {isa = PBXBuildFile; fileRef = 6C399CDF577EC950ABF4D66B /* icon_layout_solo.png */; };
+		FDB5D2D2E42295976EEE5A52 /* icon_sfx_whoosh.png in Resources */ = {isa = PBXBuildFile; fileRef = 6429FB30F61B18DB37371E63 /* icon_sfx_whoosh.png */; };
+		FE46CC74FC821FDEDBDF2461 /* icon_mic_on.png in Resources */ = {isa = PBXBuildFile; fileRef = 2130B0561860A7F62BB0ACEE /* icon_mic_on.png */; };
+		FF307A5E2A9925FFC4ACB1A6 /* icon_frame_sakura.png in Resources */ = {isa = PBXBuildFile; fileRef = 5DD975D7BFE366F99B9125D7 /* icon_frame_sakura.png */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		00C0BEF21FD0EB0F5C995EE3 /* icon_record.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_record.png; sourceTree = "<group>"; };
+		0464ADF9A4A0BF826CF189A4 /* icon_sfx_ding.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_sfx_ding.png; sourceTree = "<group>"; };
+		04EFCA0EE7817362FE4D351F /* icon_speaker_off.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_speaker_off.png; sourceTree = "<group>"; };
+		0671309E5159DD5BB0480E29 /* StudioViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudioViewModel.swift; sourceTree = "<group>"; };
+		08DAC3444049349A2C67EEB7 /* icon_scene_folder.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_scene_folder.png; sourceTree = "<group>"; };
+		0A35ABFA0F1C8EF74D66345C /* StreamRangerCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = StreamRangerCore; path = Packages/StreamRangerCore; sourceTree = SOURCE_ROOT; };
+		0B0156FF40787F04C0DBC977 /* icon_frame_ribbon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_frame_ribbon.png; sourceTree = "<group>"; };
+		0C3878ACE74D977AAED888F9 /* icon_sfx_bleep.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_sfx_bleep.png; sourceTree = "<group>"; };
+		0CFCE59722B322DC315312F1 /* icon_invite_guest.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_invite_guest.png; sourceTree = "<group>"; };
+		10783743A4BE7A3D062410CD /* icon_ai_backdrop.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_ai_backdrop.png; sourceTree = "<group>"; };
+		11020456153F313BBB4871E4 /* BroadcastStudioView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BroadcastStudioView.swift; sourceTree = "<group>"; };
+		15D9FD8B42F3EF1249328EC5 /* icon_react_sparkles.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_react_sparkles.png; sourceTree = "<group>"; };
+		1867F45EC525AA42FC1B05DE /* icon_go_live.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_go_live.png; sourceTree = "<group>"; };
+		191852115D82744173E27DE0 /* icon_sfx_tada.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_sfx_tada.png; sourceTree = "<group>"; };
+		1B748D4F1E694987AB98A06A /* icon_cam_off.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_cam_off.png; sourceTree = "<group>"; };
+		2104ACE510727DAB9B0F73E3 /* StreamRangerStreaming */ = {isa = PBXFileReference; lastKnownFileType = folder; name = StreamRangerStreaming; path = Packages/StreamRangerStreaming; sourceTree = SOURCE_ROOT; };
+		2130B0561860A7F62BB0ACEE /* icon_mic_on.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_mic_on.png; sourceTree = "<group>"; };
+		23B5619A364FC4AC714D54E1 /* icon_sfx_drumroll.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_sfx_drumroll.png; sourceTree = "<group>"; };
+		34B01149157BA167825E760A /* icon_sfx_rimshot.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_sfx_rimshot.png; sourceTree = "<group>"; };
+		3560217F87649E272B7480AC /* icon_filter_neon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_filter_neon.png; sourceTree = "<group>"; };
+		3A354D65694EAB337C02E3AB /* icon_filter_milk.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_filter_milk.png; sourceTree = "<group>"; };
+		3A4F9B0069E57470F378D9B1 /* icon_portrait_9_16.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_portrait_9_16.png; sourceTree = "<group>"; };
+		3D81FF3066A926829A7236D7 /* icon_ar_fairy_aura.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_ar_fairy_aura.png; sourceTree = "<group>"; };
+		3E63A3B426D2DFEA40431B52 /* icon_sfx_pop_chime.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_sfx_pop_chime.png; sourceTree = "<group>"; };
+		41BF7CCBA1D439BCCCDA798C /* icon_team_workspace.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_team_workspace.png; sourceTree = "<group>"; };
+		45B4EBD2302F7B595F5B5FFF /* icon_poll.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_poll.png; sourceTree = "<group>"; };
+		461A6070DCF49C1BBA6FDB9F /* icon_qr_code.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_qr_code.png; sourceTree = "<group>"; };
+		47FA14665BF6D96A7F826569 /* icon_sfx_sad_fail.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_sfx_sad_fail.png; sourceTree = "<group>"; };
+		4B57004295C9CC86223048FF /* icon_ar_cat_ears.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_ar_cat_ears.png; sourceTree = "<group>"; };
+		4E119185A51F0AA8A9DB81E7 /* MetalPreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetalPreviewView.swift; sourceTree = "<group>"; };
+		5BC7578160802679F6209083 /* icon_ar_sakura_crown.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_ar_sakura_crown.png; sourceTree = "<group>"; };
+		5CB746F0FC49BEE4D1BBEB99 /* icon_sfx_airhorn.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_sfx_airhorn.png; sourceTree = "<group>"; };
+		5DD975D7BFE366F99B9125D7 /* icon_frame_sakura.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_frame_sakura.png; sourceTree = "<group>"; };
+		60258D59A6323260AB4ED722 /* icon_filter_soft.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_filter_soft.png; sourceTree = "<group>"; };
+		60E27D628BEB54308F77A100 /* icon_sfx_applause.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_sfx_applause.png; sourceTree = "<group>"; };
+		621C12DCCBFEA1ED527C5327 /* icon_filter_cinema.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_filter_cinema.png; sourceTree = "<group>"; };
+		63805445802533E992967BAB /* icon_filter_golden.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_filter_golden.png; sourceTree = "<group>"; };
+		6429FB30F61B18DB37371E63 /* icon_sfx_whoosh.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_sfx_whoosh.png; sourceTree = "<group>"; };
+		693B9E2F470D9F26BFB0F378 /* icon_new_studio.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_new_studio.png; sourceTree = "<group>"; };
+		6C399CDF577EC950ABF4D66B /* icon_layout_solo.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_layout_solo.png; sourceTree = "<group>"; };
+		6F0631714B2BE5BA403EEEF8 /* icon_filter_natural.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_filter_natural.png; sourceTree = "<group>"; };
+		71F94157D2DC0C1CF079A635 /* icon_filter_peach.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_filter_peach.png; sourceTree = "<group>"; };
+		755367FFE8A4219E26A2D48C /* icon_filter_warm.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_filter_warm.png; sourceTree = "<group>"; };
+		76347C20565F939E0FBDE94E /* icon_sfx_voice_pad.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_sfx_voice_pad.png; sourceTree = "<group>"; };
+		793BCB6A6478A9265C77D96A /* StreamRanger.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = StreamRanger.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		793D78E5B9BE6D63DF15482B /* icon_react_strobe.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_react_strobe.png; sourceTree = "<group>"; };
+		7F92089BEC351C11B7971F00 /* icon_sfx_laugh.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_sfx_laugh.png; sourceTree = "<group>"; };
+		8131B065EB1A3EFBE15B62DA /* icon_recordings.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_recordings.png; sourceTree = "<group>"; };
+		82294CFA81EE2456D220B5F8 /* icon_react_hearts.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_react_hearts.png; sourceTree = "<group>"; };
+		83A6100F5F8A21789EB49922 /* icon_ar_star_glasses.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_ar_star_glasses.png; sourceTree = "<group>"; };
+		8AE4E9AEA8995F4CC24EAB95 /* icon_landscape_16_9.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_landscape_16_9.png; sourceTree = "<group>"; };
+		8D109A11F52929FBD97B4389 /* icon_import_logo.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_import_logo.png; sourceTree = "<group>"; };
+		91FC564F6B3146FD872DC7FA /* icon_filter_sakura.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_filter_sakura.png; sourceTree = "<group>"; };
+		930EACB6BF8292B710CFA1A4 /* icon_frame_hearts.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_frame_hearts.png; sourceTree = "<group>"; };
+		9C10A0491F5F1E57A3811A2B /* icon_cute_cam.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_cute_cam.png; sourceTree = "<group>"; };
+		9F106C44A69910AB0FC34B2B /* icon_mic_off.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_mic_off.png; sourceTree = "<group>"; };
+		A3589B678B0829B8FE445F5C /* icon_sfx_boing.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_sfx_boing.png; sourceTree = "<group>"; };
+		A3EB67FE6EC45BB858679022 /* icon_ar_heart_crown.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_ar_heart_crown.png; sourceTree = "<group>"; };
+		A70151202846A88B4ACCE67A /* icon_layout_grid.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_layout_grid.png; sourceTree = "<group>"; };
+		AAD2860D21A7286A49FB8D12 /* icon_react_fire.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_react_fire.png; sourceTree = "<group>"; };
+		AAF522DD45663AD34A471F8F /* TeleprompterWindowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeleprompterWindowView.swift; sourceTree = "<group>"; };
+		ABF10A5F6E2B1304C49C57E2 /* icon_layout_pip.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_layout_pip.png; sourceTree = "<group>"; };
+		AE33CAC18AC9D9684D906AC1 /* StudioTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudioTheme.swift; sourceTree = "<group>"; };
+		AE93A85577E217BEBD3C9A53 /* StreamRangerMedia */ = {isa = PBXFileReference; lastKnownFileType = folder; name = StreamRangerMedia; path = Packages/StreamRangerMedia; sourceTree = SOURCE_ROOT; };
+		B15BE61C214C2C297B56AECF /* icon_sidebar_toggle.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_sidebar_toggle.png; sourceTree = "<group>"; };
+		B25666D86A8E089DA4A4EEEA /* icon_filter_daylight.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_filter_daylight.png; sourceTree = "<group>"; };
+		B348234FF0A33B9978CF8CA3 /* icon_ar_bunny_ears.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_ar_bunny_ears.png; sourceTree = "<group>"; };
+		B497E0F212621B97D4C9934E /* icon_share_screen.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_share_screen.png; sourceTree = "<group>"; };
+		B56D9687818911FD9FD6EA1D /* icon_filter_bw.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_filter_bw.png; sourceTree = "<group>"; };
+		B9C808EC85A15EEFA9682DBB /* icon_brand.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_brand.png; sourceTree = "<group>"; };
+		BB1D869A8003C581B07E526A /* icon_react_confetti.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_react_confetti.png; sourceTree = "<group>"; };
+		C1F3CD1825126C7F7A15C7DB /* StreamRangerAI */ = {isa = PBXFileReference; lastKnownFileType = folder; name = StreamRangerAI; path = Packages/StreamRangerAI; sourceTree = SOURCE_ROOT; };
+		C2C7FA91821ACF9C092D0DAB /* icon_soundboard.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_soundboard.png; sourceTree = "<group>"; };
+		C3C38755369945DA125A6619 /* icon_layout_screen_host.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_layout_screen_host.png; sourceTree = "<group>"; };
+		C6C3A8D8750417C688EDEAED /* icon_layout_screen_strip.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_layout_screen_strip.png; sourceTree = "<group>"; };
+		CD46D58FF8C72BD208054CCE /* icon_frame_twinkle.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_frame_twinkle.png; sourceTree = "<group>"; };
+		CDA22239BAC99D32021AFDF7 /* icon_ar_angel_halo.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_ar_angel_halo.png; sourceTree = "<group>"; };
+		CE6145CCA95E06BC7BA88B13 /* InspectorTabs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InspectorTabs.swift; sourceTree = "<group>"; };
+		CFE03EE006C6F27260A3D347 /* icon_speaker_on.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_speaker_on.png; sourceTree = "<group>"; };
+		D45B3BABB383C01E170CEA03 /* icon_ar_none.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_ar_none.png; sourceTree = "<group>"; };
+		D4A7F0092802AE0724429D60 /* icon_teleprompter.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_teleprompter.png; sourceTree = "<group>"; };
+		D757802E4C46F4C8856FA091 /* StreamRangerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreamRangerApp.swift; sourceTree = "<group>"; };
+		DCA8F844BE711F2B5C695384 /* icon_layout_split.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_layout_split.png; sourceTree = "<group>"; };
+		E4C5A9A35061CA61FE4032FE /* icon_cam_on.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_cam_on.png; sourceTree = "<group>"; };
+		E5326D83F31E0BBD812E2D24 /* icon_sfx_suspense.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_sfx_suspense.png; sourceTree = "<group>"; };
+		E80AE6E0B3FF79EB60A47D74 /* icon_chat.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_chat.png; sourceTree = "<group>"; };
+		E8859FF3C0677DA83533AE35 /* icon_play_clip.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_play_clip.png; sourceTree = "<group>"; };
+		E8EA3FFCED1CC7E608ECAA88 /* icon_voice_fx.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_voice_fx.png; sourceTree = "<group>"; };
+		EB9F5F12BC43A5B14DD71E09 /* icon_studio_notes.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_studio_notes.png; sourceTree = "<group>"; };
+		ED777AD09C82E9EB42245725 /* icon_sfx_scratch.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_sfx_scratch.png; sourceTree = "<group>"; };
+		F2394BB70AE60861C4C51CBB /* icon_audio_mixer.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_audio_mixer.png; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		B2D671D57245AA07092039BF /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				767986715732D5C19E0ACDDD /* StreamRangerCore in Frameworks */,
+				BBDADD7C573B666EB7257802 /* StreamRangerMedia in Frameworks */,
+				CFBB4BE79719884F23C357D3 /* StreamRangerStreaming in Frameworks */,
+				3E9D9E7B97CD5401A8A659D9 /* StreamRangerAI in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		034B40343923AECDC32A4B5A /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				C1F3CD1825126C7F7A15C7DB /* StreamRangerAI */,
+				0A35ABFA0F1C8EF74D66345C /* StreamRangerCore */,
+				AE93A85577E217BEBD3C9A53 /* StreamRangerMedia */,
+				2104ACE510727DAB9B0F73E3 /* StreamRangerStreaming */,
+			);
+			path = Packages;
+			sourceTree = "<group>";
+		};
+		151282ED1D2B22F7423913BF /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				793BCB6A6478A9265C77D96A /* StreamRanger.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		2FF1F98C33079A5C145DED08 /* Icons */ = {
+			isa = PBXGroup;
+			children = (
+				10783743A4BE7A3D062410CD /* icon_ai_backdrop.png */,
+				CDA22239BAC99D32021AFDF7 /* icon_ar_angel_halo.png */,
+				B348234FF0A33B9978CF8CA3 /* icon_ar_bunny_ears.png */,
+				4B57004295C9CC86223048FF /* icon_ar_cat_ears.png */,
+				3D81FF3066A926829A7236D7 /* icon_ar_fairy_aura.png */,
+				A3EB67FE6EC45BB858679022 /* icon_ar_heart_crown.png */,
+				D45B3BABB383C01E170CEA03 /* icon_ar_none.png */,
+				5BC7578160802679F6209083 /* icon_ar_sakura_crown.png */,
+				83A6100F5F8A21789EB49922 /* icon_ar_star_glasses.png */,
+				F2394BB70AE60861C4C51CBB /* icon_audio_mixer.png */,
+				B9C808EC85A15EEFA9682DBB /* icon_brand.png */,
+				1B748D4F1E694987AB98A06A /* icon_cam_off.png */,
+				E4C5A9A35061CA61FE4032FE /* icon_cam_on.png */,
+				E80AE6E0B3FF79EB60A47D74 /* icon_chat.png */,
+				9C10A0491F5F1E57A3811A2B /* icon_cute_cam.png */,
+				B56D9687818911FD9FD6EA1D /* icon_filter_bw.png */,
+				621C12DCCBFEA1ED527C5327 /* icon_filter_cinema.png */,
+				B25666D86A8E089DA4A4EEEA /* icon_filter_daylight.png */,
+				63805445802533E992967BAB /* icon_filter_golden.png */,
+				3A354D65694EAB337C02E3AB /* icon_filter_milk.png */,
+				6F0631714B2BE5BA403EEEF8 /* icon_filter_natural.png */,
+				3560217F87649E272B7480AC /* icon_filter_neon.png */,
+				71F94157D2DC0C1CF079A635 /* icon_filter_peach.png */,
+				91FC564F6B3146FD872DC7FA /* icon_filter_sakura.png */,
+				60258D59A6323260AB4ED722 /* icon_filter_soft.png */,
+				755367FFE8A4219E26A2D48C /* icon_filter_warm.png */,
+				930EACB6BF8292B710CFA1A4 /* icon_frame_hearts.png */,
+				0B0156FF40787F04C0DBC977 /* icon_frame_ribbon.png */,
+				5DD975D7BFE366F99B9125D7 /* icon_frame_sakura.png */,
+				CD46D58FF8C72BD208054CCE /* icon_frame_twinkle.png */,
+				1867F45EC525AA42FC1B05DE /* icon_go_live.png */,
+				8D109A11F52929FBD97B4389 /* icon_import_logo.png */,
+				0CFCE59722B322DC315312F1 /* icon_invite_guest.png */,
+				8AE4E9AEA8995F4CC24EAB95 /* icon_landscape_16_9.png */,
+				A70151202846A88B4ACCE67A /* icon_layout_grid.png */,
+				ABF10A5F6E2B1304C49C57E2 /* icon_layout_pip.png */,
+				C3C38755369945DA125A6619 /* icon_layout_screen_host.png */,
+				C6C3A8D8750417C688EDEAED /* icon_layout_screen_strip.png */,
+				6C399CDF577EC950ABF4D66B /* icon_layout_solo.png */,
+				DCA8F844BE711F2B5C695384 /* icon_layout_split.png */,
+				9F106C44A69910AB0FC34B2B /* icon_mic_off.png */,
+				2130B0561860A7F62BB0ACEE /* icon_mic_on.png */,
+				693B9E2F470D9F26BFB0F378 /* icon_new_studio.png */,
+				E8859FF3C0677DA83533AE35 /* icon_play_clip.png */,
+				45B4EBD2302F7B595F5B5FFF /* icon_poll.png */,
+				3A4F9B0069E57470F378D9B1 /* icon_portrait_9_16.png */,
+				461A6070DCF49C1BBA6FDB9F /* icon_qr_code.png */,
+				BB1D869A8003C581B07E526A /* icon_react_confetti.png */,
+				AAD2860D21A7286A49FB8D12 /* icon_react_fire.png */,
+				82294CFA81EE2456D220B5F8 /* icon_react_hearts.png */,
+				15D9FD8B42F3EF1249328EC5 /* icon_react_sparkles.png */,
+				793D78E5B9BE6D63DF15482B /* icon_react_strobe.png */,
+				00C0BEF21FD0EB0F5C995EE3 /* icon_record.png */,
+				8131B065EB1A3EFBE15B62DA /* icon_recordings.png */,
+				08DAC3444049349A2C67EEB7 /* icon_scene_folder.png */,
+				5CB746F0FC49BEE4D1BBEB99 /* icon_sfx_airhorn.png */,
+				60E27D628BEB54308F77A100 /* icon_sfx_applause.png */,
+				0C3878ACE74D977AAED888F9 /* icon_sfx_bleep.png */,
+				A3589B678B0829B8FE445F5C /* icon_sfx_boing.png */,
+				0464ADF9A4A0BF826CF189A4 /* icon_sfx_ding.png */,
+				23B5619A364FC4AC714D54E1 /* icon_sfx_drumroll.png */,
+				7F92089BEC351C11B7971F00 /* icon_sfx_laugh.png */,
+				3E63A3B426D2DFEA40431B52 /* icon_sfx_pop_chime.png */,
+				34B01149157BA167825E760A /* icon_sfx_rimshot.png */,
+				47FA14665BF6D96A7F826569 /* icon_sfx_sad_fail.png */,
+				ED777AD09C82E9EB42245725 /* icon_sfx_scratch.png */,
+				E5326D83F31E0BBD812E2D24 /* icon_sfx_suspense.png */,
+				191852115D82744173E27DE0 /* icon_sfx_tada.png */,
+				76347C20565F939E0FBDE94E /* icon_sfx_voice_pad.png */,
+				6429FB30F61B18DB37371E63 /* icon_sfx_whoosh.png */,
+				B497E0F212621B97D4C9934E /* icon_share_screen.png */,
+				B15BE61C214C2C297B56AECF /* icon_sidebar_toggle.png */,
+				C2C7FA91821ACF9C092D0DAB /* icon_soundboard.png */,
+				04EFCA0EE7817362FE4D351F /* icon_speaker_off.png */,
+				CFE03EE006C6F27260A3D347 /* icon_speaker_on.png */,
+				EB9F5F12BC43A5B14DD71E09 /* icon_studio_notes.png */,
+				41BF7CCBA1D439BCCCDA798C /* icon_team_workspace.png */,
+				D4A7F0092802AE0724429D60 /* icon_teleprompter.png */,
+				E8EA3FFCED1CC7E608ECAA88 /* icon_voice_fx.png */,
+			);
+			path = Icons;
+			sourceTree = "<group>";
+		};
+		5A413DBD48F531868F261BEF /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				2FF1F98C33079A5C145DED08 /* Icons */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		7E9AB5251000A2393B29ACB2 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				D757802E4C46F4C8856FA091 /* StreamRangerApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		86B422890383D39C670CC938 = {
+			isa = PBXGroup;
+			children = (
+				DE69456E32CEFAD3782758F5 /* Apps */,
+				034B40343923AECDC32A4B5A /* Packages */,
+				151282ED1D2B22F7423913BF /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		D0943D101BFF68B26927E4ED /* StreamRangerMac */ = {
+			isa = PBXGroup;
+			children = (
+				5A413DBD48F531868F261BEF /* Resources */,
+				F241B7F8A8402C86DC001072 /* Sources */,
+			);
+			path = StreamRangerMac;
+			sourceTree = "<group>";
+		};
+		DD3C27D2BDFB5CCC4ABE279D /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				11020456153F313BBB4871E4 /* BroadcastStudioView.swift */,
+				CE6145CCA95E06BC7BA88B13 /* InspectorTabs.swift */,
+				4E119185A51F0AA8A9DB81E7 /* MetalPreviewView.swift */,
+				AE33CAC18AC9D9684D906AC1 /* StudioTheme.swift */,
+				AAF522DD45663AD34A471F8F /* TeleprompterWindowView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		DE69456E32CEFAD3782758F5 /* Apps */ = {
+			isa = PBXGroup;
+			children = (
+				D0943D101BFF68B26927E4ED /* StreamRangerMac */,
+			);
+			path = Apps;
+			sourceTree = "<group>";
+		};
+		E24D5DBBE82A5E8A9BFFBA53 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				0671309E5159DD5BB0480E29 /* StudioViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		F241B7F8A8402C86DC001072 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				7E9AB5251000A2393B29ACB2 /* App */,
+				E24D5DBBE82A5E8A9BFFBA53 /* ViewModels */,
+				DD3C27D2BDFB5CCC4ABE279D /* Views */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		9715E62BBB28F40A0525D127 /* StreamRanger */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E0695C7662522188F40AB9DE /* Build configuration list for PBXNativeTarget "StreamRanger" */;
+			buildPhases = (
+				D4DFB4EB09BEA67F45E00EF3 /* Sources */,
+				7FCBF79599DF9E7D76E4EADD /* Resources */,
+				B2D671D57245AA07092039BF /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = StreamRanger;
+			packageProductDependencies = (
+				D0C17A6819FAFD4A60B3FED0 /* StreamRangerCore */,
+				AC55711E13FEA89E4AD2D1C5 /* StreamRangerMedia */,
+				6C8347CCC8FAB960A3C5F3E4 /* StreamRangerStreaming */,
+				259520A396333ABCB905E724 /* StreamRangerAI */,
+			);
+			productName = StreamRanger;
+			productReference = 793BCB6A6478A9265C77D96A /* StreamRanger.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		E0C25365F2C5CF8BAB13D387 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					9715E62BBB28F40A0525D127 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 7FFFF5F9E699900CA7CAF2A0 /* Build configuration list for PBXProject "StreamRanger" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 86B422890383D39C670CC938;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				B8F2A9EB6D62B5F538B83E07 /* XCLocalSwiftPackageReference "Packages/StreamRangerAI" */,
+				76D544F1D855C8242128DADB /* XCLocalSwiftPackageReference "Packages/StreamRangerCore" */,
+				C82BF24E808DED7659B1C5E7 /* XCLocalSwiftPackageReference "Packages/StreamRangerMedia" */,
+				D331F00144D07F8A26024EDA /* XCLocalSwiftPackageReference "Packages/StreamRangerStreaming" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 151282ED1D2B22F7423913BF /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				9715E62BBB28F40A0525D127 /* StreamRanger */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		7FCBF79599DF9E7D76E4EADD /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6445D338932E8C120ECE8780 /* icon_ai_backdrop.png in Resources */,
+				5855F732818927B8E69E45CE /* icon_ar_angel_halo.png in Resources */,
+				588CD1C328840411AD0CE335 /* icon_ar_bunny_ears.png in Resources */,
+				F6EC5189BBE74B79025F381B /* icon_ar_cat_ears.png in Resources */,
+				C4EB18CF24EA49FAFF25E8C6 /* icon_ar_fairy_aura.png in Resources */,
+				66F02BD9F84172305AA701B8 /* icon_ar_heart_crown.png in Resources */,
+				59620BC5372B7AF79AE891D3 /* icon_ar_none.png in Resources */,
+				35C850DBBA86266A657ABE09 /* icon_ar_sakura_crown.png in Resources */,
+				B82F95493FEE1B534268280F /* icon_ar_star_glasses.png in Resources */,
+				708C299AA35F8701FA3C0ED9 /* icon_audio_mixer.png in Resources */,
+				86747331D5995DA15A48BF11 /* icon_brand.png in Resources */,
+				BA5ECBE9C2A655EB8C44A5A6 /* icon_cam_off.png in Resources */,
+				0F8841A7B03F1E48C1C405DC /* icon_cam_on.png in Resources */,
+				0AEA33C8E2C7546E3E4A70AC /* icon_chat.png in Resources */,
+				663BF029CDF7131D823C6C4B /* icon_cute_cam.png in Resources */,
+				ED3C2ECE8E55188C78032C1F /* icon_filter_bw.png in Resources */,
+				0F467E23F12B08B025BA1EDB /* icon_filter_cinema.png in Resources */,
+				5FA13DCDAE589DF892FDFBF1 /* icon_filter_daylight.png in Resources */,
+				0BA8AE0EBD40BD1376ADEFD2 /* icon_filter_golden.png in Resources */,
+				4F731541AD2ECB52A4D517A1 /* icon_filter_milk.png in Resources */,
+				76CB4F8097F948286A134C78 /* icon_filter_natural.png in Resources */,
+				A1E104C7A4D5EA9781891E9E /* icon_filter_neon.png in Resources */,
+				314BFCE9943A42D2764637F8 /* icon_filter_peach.png in Resources */,
+				710AACF6193E3621E6464795 /* icon_filter_sakura.png in Resources */,
+				E2138F7DADCA172B49B5EB3C /* icon_filter_soft.png in Resources */,
+				A72739D710C18B9C317A483D /* icon_filter_warm.png in Resources */,
+				0BFB83BF6066A5CECC9386B0 /* icon_frame_hearts.png in Resources */,
+				3D6D545EFDCFDFBBCBA811E6 /* icon_frame_ribbon.png in Resources */,
+				FF307A5E2A9925FFC4ACB1A6 /* icon_frame_sakura.png in Resources */,
+				F4DCE797C02B7417B57D90BA /* icon_frame_twinkle.png in Resources */,
+				5F6AF8EE9C95F081CD7E2275 /* icon_go_live.png in Resources */,
+				294FD70D98E4AD699051B2AF /* icon_import_logo.png in Resources */,
+				07E9D9D0F7F56075959B65C9 /* icon_invite_guest.png in Resources */,
+				5F0965363B06265F996D2A1F /* icon_landscape_16_9.png in Resources */,
+				1192D7C25FF7844E4AA09492 /* icon_layout_grid.png in Resources */,
+				77DFFECD0FEB390533B1BBB0 /* icon_layout_pip.png in Resources */,
+				9A44D977E3A75531342BC9C5 /* icon_layout_screen_host.png in Resources */,
+				8F17C146EB7D2C1DC02A85CF /* icon_layout_screen_strip.png in Resources */,
+				FAD028D4463EEE72362943FA /* icon_layout_solo.png in Resources */,
+				D81492D80162CE71BFD3A246 /* icon_layout_split.png in Resources */,
+				6032A29EF7A18CB007CC4E05 /* icon_mic_off.png in Resources */,
+				FE46CC74FC821FDEDBDF2461 /* icon_mic_on.png in Resources */,
+				63156236D3C7F5CFD397DDDE /* icon_new_studio.png in Resources */,
+				97E969B8A3E6F5AFDC5E6F27 /* icon_play_clip.png in Resources */,
+				3907369E03ADD228D338D838 /* icon_poll.png in Resources */,
+				B7E309921AFD2B54E184D3AC /* icon_portrait_9_16.png in Resources */,
+				6983CBF1C5239D12F91F6DCD /* icon_qr_code.png in Resources */,
+				D7332D65BC49C70D5600EA33 /* icon_react_confetti.png in Resources */,
+				E4B83446ECEB236A013C74BA /* icon_react_fire.png in Resources */,
+				B60BE9F8EFB54CB6350A7B95 /* icon_react_hearts.png in Resources */,
+				057C4F39E17EAEAA2ABF92E4 /* icon_react_sparkles.png in Resources */,
+				55AB505E69DAB07DB5D7BE76 /* icon_react_strobe.png in Resources */,
+				B2D612001E442DC81F82B0CF /* icon_record.png in Resources */,
+				07260A2188E3A7CA478635F1 /* icon_recordings.png in Resources */,
+				E758A89ECD0C2AF8878412A2 /* icon_scene_folder.png in Resources */,
+				2EEBFA116E547DB5987FB7FD /* icon_sfx_airhorn.png in Resources */,
+				25FF2FD5808641628F016D51 /* icon_sfx_applause.png in Resources */,
+				16C14C1D0993C831DC84240B /* icon_sfx_bleep.png in Resources */,
+				E1E64E791D874D94A955C206 /* icon_sfx_boing.png in Resources */,
+				38B558EA9FD91831F11F97A5 /* icon_sfx_ding.png in Resources */,
+				0C377CD928A4AB84A43AD34B /* icon_sfx_drumroll.png in Resources */,
+				7A71554BC43A1CC635FE415B /* icon_sfx_laugh.png in Resources */,
+				52659C73324608D38C66FD20 /* icon_sfx_pop_chime.png in Resources */,
+				91DA6B88FCC6A58858081B6E /* icon_sfx_rimshot.png in Resources */,
+				7D430E47080B303EB1158B40 /* icon_sfx_sad_fail.png in Resources */,
+				EE21E6F7A2026B45D3DE5193 /* icon_sfx_scratch.png in Resources */,
+				44E85E7AEA00458C0D886DF3 /* icon_sfx_suspense.png in Resources */,
+				B38F2EB61200A2D196082099 /* icon_sfx_tada.png in Resources */,
+				325BB099F24BBA7DDCB8057A /* icon_sfx_voice_pad.png in Resources */,
+				FDB5D2D2E42295976EEE5A52 /* icon_sfx_whoosh.png in Resources */,
+				5506AEDC67BB6E429876258C /* icon_share_screen.png in Resources */,
+				4E0B31C0993F9D8BD5CBCEB8 /* icon_sidebar_toggle.png in Resources */,
+				70F3FA64DD2C37D37AFF80B4 /* icon_soundboard.png in Resources */,
+				5EDDEE597451C872900128BC /* icon_speaker_off.png in Resources */,
+				A8E1A8FA46F60517AE437816 /* icon_speaker_on.png in Resources */,
+				8A9A6A3CA9FD25E8D12F9A7F /* icon_studio_notes.png in Resources */,
+				90F7ADF40502A28566A77170 /* icon_team_workspace.png in Resources */,
+				47D43868C57E3F3C24375C9A /* icon_teleprompter.png in Resources */,
+				15BBFA00B3A2BC060F50A325 /* icon_voice_fx.png in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		D4DFB4EB09BEA67F45E00EF3 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4747B2D04DDA7C41DEFF30E5 /* BroadcastStudioView.swift in Sources */,
+				B52B91E7B3F263B0C651DB36 /* InspectorTabs.swift in Sources */,
+				F836C0E8357D9E234648C075 /* MetalPreviewView.swift in Sources */,
+				C15EEC55950DD2BB097BF0B4 /* StreamRangerApp.swift in Sources */,
+				1B70F2DF97ACFA03C7EEC754 /* StudioTheme.swift in Sources */,
+				D8CC6A78979C8AA23AAE081E /* StudioViewModel.swift in Sources */,
+				020DC6003F16C4515C903337 /* TeleprompterWindowView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		0966F907C1D76F899A41CCA4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		11F0B8E81825A0E1575FC019 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = arm64;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = StreamRanger;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.video";
+				INFOPLIST_KEY_NSCameraUsageDescription = "StreamRanger uses your camera for live broadcast compositing and local multi-track recording.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "StreamRanger captures your microphone for live streaming, Voice FX, and uncompressed multi-track recording.";
+				INFOPLIST_KEY_NSScreenCaptureUsageDescription = "StreamRanger captures your display or application windows for live screen sharing.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "StreamRanger transcribes your local recordings on-device to generate AI Clips.";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 0.1.0;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.streamranger.mac;
+				PRODUCT_NAME = StreamRanger;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		7AC6E5520E681FDEBFA35FC9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = arm64;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = StreamRanger;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.video";
+				INFOPLIST_KEY_NSCameraUsageDescription = "StreamRanger uses your camera for live broadcast compositing and local multi-track recording.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "StreamRanger captures your microphone for live streaming, Voice FX, and uncompressed multi-track recording.";
+				INFOPLIST_KEY_NSScreenCaptureUsageDescription = "StreamRanger captures your display or application windows for live screen sharing.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "StreamRanger transcribes your local recordings on-device to generate AI Clips.";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 0.1.0;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.streamranger.mac;
+				PRODUCT_NAME = StreamRanger;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		82EB28614B5F7BD34E7C3067 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		7FFFF5F9E699900CA7CAF2A0 /* Build configuration list for PBXProject "StreamRanger" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0966F907C1D76F899A41CCA4 /* Debug */,
+				82EB28614B5F7BD34E7C3067 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E0695C7662522188F40AB9DE /* Build configuration list for PBXNativeTarget "StreamRanger" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				11F0B8E81825A0E1575FC019 /* Debug */,
+				7AC6E5520E681FDEBFA35FC9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		76D544F1D855C8242128DADB /* XCLocalSwiftPackageReference "Packages/StreamRangerCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/StreamRangerCore;
+		};
+		B8F2A9EB6D62B5F538B83E07 /* XCLocalSwiftPackageReference "Packages/StreamRangerAI" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/StreamRangerAI;
+		};
+		C82BF24E808DED7659B1C5E7 /* XCLocalSwiftPackageReference "Packages/StreamRangerMedia" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/StreamRangerMedia;
+		};
+		D331F00144D07F8A26024EDA /* XCLocalSwiftPackageReference "Packages/StreamRangerStreaming" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/StreamRangerStreaming;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		259520A396333ABCB905E724 /* StreamRangerAI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = StreamRangerAI;
+		};
+		6C8347CCC8FAB960A3C5F3E4 /* StreamRangerStreaming */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = StreamRangerStreaming;
+		};
+		AC55711E13FEA89E4AD2D1C5 /* StreamRangerMedia */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = StreamRangerMedia;
+		};
+		D0C17A6819FAFD4A60B3FED0 /* StreamRangerCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = StreamRangerCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = E0C25365F2C5CF8BAB13D387 /* Project object */;
+}

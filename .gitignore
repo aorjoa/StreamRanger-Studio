@@ -1,0 +1,28 @@
+# macOS & Finder
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# SwiftPM & Xcode Build Artifacts
+.build/
+Packages/*/.build/
+.swiftpm/
+Packages/*/.swiftpm/
+DerivedData/
+*.xcarchive
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Xcode User State
+xcuserdata/
+*.xcuserstate
+*.xcuserdatad/
+*.xccheckout
+*.moved-aside
+
+# Local App Data & Secrets
+stream_keys.json
+studios.json
+*.env
+.env*
